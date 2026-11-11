@@ -1,0 +1,358 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+    --bg: #0b1020;
+    --surface: #131b31;
+    --surface2: #1b2540;
+    --text: #f5f7ff;
+    --muted: #aeb8d0;
+    --primary: #9877ff;
+    --secondary: #49d9e8;
+    --danger: #ff7373;
+    --success: #65d6a2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+h1, h2, h3 {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.header {
+    background: rgba(11,16,32,.96);
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 700;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.logo span, footer h3 span {
+    color: var(--secondary);
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+}
+
+nav a {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--secondary);
+}
+
+.menu-toggle {
+    display: none;
+    background: var(--surface);
+    color: white;
+    border: 1px solid rgba(255,255,255,.15);
+    padding: 9px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn, .btn-outline {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn {
+    background: linear-gradient(110deg, var(--primary), #6554d8);
+    color: white;
+}
+
+.btn-outline {
+    border: 1px solid var(--secondary);
+    color: var(--secondary);
+}
+
+.btn:hover, .btn-outline:hover {
+    transform: translateY(-3px);
+}
+
+.hero {
+    padding: 90px 0;
+    background:
+        radial-gradient(circle at 80% 20%, #7657d644, transparent 35%),
+        radial-gradient(circle at 10% 80%, #20bfd02b, transparent 35%);
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 45px;
+}
+
+.eyebrow {
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 75px);
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #b9a4ff, var(--secondary));
+    color: transparent;
+    background-clip: text;
+}
+
+.hero h2 {
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.hero p, .section-heading p {
+    color: var(--muted);
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.hero-visual {
+    height: 390px;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #1d2850, #11182e, #38235e);
+    border: 1px solid rgba(255,255,255,.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.orb {
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f3d5ff, #a47cff 25%, #3a80c8 60%, #10162b 75%);
+    box-shadow: 0 0 60px #9877ff, 0 0 110px #49d9e866;
+}
+
+.visual-text {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #dce6ff;
+}
+
+.sound-wave {
+    position: absolute;
+    bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 45px;
+}
+
+.sound-wave span {
+    width: 5px;
+    height: 25px;
+    background: var(--secondary);
+    border-radius: 10px;
+    animation: wave 1s infinite ease-in-out alternate;
+}
+
+.sound-wave span:nth-child(2n) {
+    animation-delay: .3s;
+}
+
+.sound-wave span:nth-child(3n) {
+    animation-delay: .5s;
+}
+
+@keyframes wave {
+    from { height: 10px; }
+    to { height: 45px; }
+}
+
+.section {
+    padding: 75px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 35px;
+}
+
+.section-heading h2 {
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 18px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--secondary);
+}
+
+.card-icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.highlight {
+    background: var(--surface2);
+    padding: 40px;
+    border-radius: 22px;
+}
+
+.highlight h2 {
+    font-size: 34px;
+    margin: 12px 0;
+}
+
+.highlight p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+footer {
+    padding: 35px 0;
+    border-top: 1px solid rgba(255,255,255,.1);
+    text-align: center;
+}
+
+footer p, footer small {
+    color: var(--muted);
+}
+
+@media(max-width: 950px) {
+    nav {
+        gap: 9px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+}
+
+@media(max-width: 760px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 5%;
+        right: 5%;
+        flex-direction: column;
+        padding: 20px;
+        background: var(--surface);
+        border-radius: 12px;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .navbar > .btn {
+        display: none;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 55px 0;
+    }
+
+    .hero-visual {
+        height: 300px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .highlight {
+        padding: 25px;
+    }
+}
