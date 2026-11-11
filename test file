@@ -1,6 +1,9 @@
-<!DOCTYPE HTML lang=en>
-    <HTML>
-        <body>
-            <h1> testing file </h1>
-        </body
-    </HTML>
+<!DOCTYPE html>
+    <head>
+        <header>
+            <body>
+                <h1> HELLOW EVERYONE </h1>
+                <p1> how was it going? </p1>
+            </body>
+        </header>
+    </head>
