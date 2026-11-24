@@ -30,20 +30,3 @@ if ("IntersectionObserver" in window) {
     element.classList.add("show");
   });
 }
-
-const registrationForm = document.querySelector("#registrationForm");
-const formMessage = document.querySelector("#formMessage");
-
-if (registrationForm && formMessage) {
-  registrationForm.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    if (!registrationForm.checkValidity()) {
-      registrationForm.reportValidity();
-      return;
-    }
-
-    formMessage.textContent = "Data berhasil diperiksa di browser. Hubungkan formulir ke server atau layanan penyimpanan agar pendaftaran benar-benar tersimpan.";
-    registrationForm.reset();
-  });
-}
