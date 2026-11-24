@@ -408,3 +408,85 @@ document.addEventListener("DOMContentLoaded", () => {
 
     console.log("BEHIND THE VOICE: JavaScript berhasil dijalankan.");
 });
+
+const menuButton = document.querySelector(".menu-toggle");
+const navLinks = document.querySelector(".nav-links");
+
+if (menuButton && navLinks) {
+  menuButton.addEventListener("click", function () {
+    navLinks.classList.toggle("active");
+
+    const isOpen = navLinks.classList.contains("active");
+    menuButton.setAttribute("aria-expanded", isOpen);
+  });
+}
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealElements.forEach(function (element) {
+    observer.observe(element);
+  });
+} else {
+  revealElements.forEach(function (element) {
+    element.classList.add("show");
+  });
+}
+
+// ==========================================
+// DATA & COUNTDOWN INFORMASI SEMINAR
+// ==========================================
+const seminarConfig = {
+  // Format ISO: YYYY-MM-DDTHH:MM:SS (sesuaikan jadwal acara)
+  targetDate: "2026-12-12T08:00:00",
+  waktuTeks: "08.00 – 11.30 WIB",
+  lokasiTeks: "Auditorium Kampus / Live Zoom"
+};
+
+const eventInfoSpans = document.querySelectorAll(".event-info-item span");
+
+if (eventInfoSpans.length >= 3) {
+  const targetTime = new Date(seminarConfig.targetDate).getTime();
+
+  // Format tanggal otomatis ke bahasa Indonesia (contoh: Sabtu, 12 Desember 2026)
+  const formattedDate = new Date(seminarConfig.targetDate).toLocaleDateString("id-ID", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+
+  // Isi kotak 1 (Tanggal) & kotak 3 (Lokasi)
+  eventInfoSpans[0].textContent = formattedDate;
+  eventInfoSpans[2].textContent = seminarConfig.lokasiTeks;
+
+  // Fungsi update countdown di kotak 2 (Waktu) setiap detik
+  function updateSeminarCountdown() {
+    const now = new Date().getTime();
+    const distance = targetTime - now;
+
+    if (distance <= 0) {
+      eventInfoSpans[1].textContent = `${seminarConfig.waktuTeks} (Sedang Berlangsung)`;
+      return;
+    }
+
+    const days = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, "0");
+    const hours = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, "0");
+    const minutes = String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, "0");
+    const seconds = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, "0");
+
+    eventInfoSpans[1].textContent = `${seminarConfig.waktuTeks} • ${days}d ${hours}h ${minutes}m ${seconds}s`;
+  }
+
+  updateSeminarCountdown();
+  setInterval(updateSeminarCountdown, 1000);
+}
