@@ -1,4 +1,3 @@
-
 "use strict";
 
 // ==========================================
@@ -25,17 +24,17 @@ const SITE_CONFIG = {
 
     speakers: [
         {
-            name: "Nama Pembicara 1",
+            name: "Golden 1",
             role: "Isi jabatan atau bidang keahlian pembicara.",
             image: ""
         },
         {
-            name: "Nama Pembicara 2",
+            name: "Joshep 2",
             role: "Isi jabatan atau bidang keahlian pembicara.",
             image: ""
         },
         {
-            name: "Nama Moderator",
+            name: "Enrico",
             role: "Moderator seminar.",
             image: ""
         }
