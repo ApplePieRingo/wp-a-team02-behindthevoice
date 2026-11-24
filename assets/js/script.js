@@ -453,6 +453,47 @@ if (eventInfoSpans.length >= 3) {
 
     eventInfoSpans[1].textContent = `${seminarConfig.waktuTeks} • ${days}d ${hours}h ${minutes}m ${seconds}s`;
   }
+    (function () {
+  const seminarConfig = {
+    targetDate: "2026-12-12T08:00:00",
+    waktuTeks: "08.00 – 11.30 WIB",
+    lokasiTeks: "Auditorium Kampus / Live Zoom"
+  };
+
+  const eventInfoSpans = document.querySelectorAll(".event-info-item span");
+  if (eventInfoSpans.length < 3) return;
+
+  const formattedDate = new Date(seminarConfig.targetDate).toLocaleDateString("id-ID", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+
+  eventInfoSpans[0].textContent = formattedDate;
+  eventInfoSpans[2].textContent = seminarConfig.lokasiTeks;
+
+  const targetTime = new Date(seminarConfig.targetDate).getTime();
+
+  function updateSeminarCountdown() {
+    const distance = targetTime - Date.now();
+
+    if (distance <= 0) {
+      eventInfoSpans[1].textContent = seminarConfig.waktuTeks + " (Sedang Berlangsung)";
+      return;
+    }
+
+    const days = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, "0");
+    const hours = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, "0");
+    const minutes = String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, "0");
+    const seconds = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, "0");
+
+    eventInfoSpans[1].textContent = seminarConfig.waktuTeks + " • " + days + "d " + hours + "h " + minutes + "m " + seconds + "s";
+  }
+
+  updateSeminarCountdown();
+  setInterval(updateSeminarCountdown, 1000);
+})();
 
   updateSeminarCountdown();
   setInterval(updateSeminarCountdown, 1000);
