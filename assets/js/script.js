@@ -1,36 +1,10 @@
-const menuButton = document.querySelector(".menu-toggle");
-const navLinks = document.querySelector(".nav-links");
 
-if (menuButton && navLinks) {
-  menuButton.addEventListener("click", function () {
-    navLinks.classList.toggle("active");
-
-    const isOpen = navLinks.classList.contains("active");
-    menuButton.setAttribute("aria-expanded", isOpen);
-  });
-}
-
-const revealElements = document.querySelectorAll(".reveal");
-
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("show");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-
-  revealElements.forEach(function (element) {
-    observer.observe(element);
-  });
-} else {
-  revealElements.forEach(function (element) {
-    element.classList.add("show");
-  });
-}
 "use strict";
+
+// ==========================================
+// KONFIGURASI WEBSITE BEHIND THE VOICE
+// ==========================================
+
 const SITE_CONFIG = {
     hero: {
         label: "SEMINAR MUSIK DIGITAL",
@@ -38,11 +12,14 @@ const SITE_CONFIG = {
         titleSecond: "THE VOICE",
         description:
             "Understanding the Difference Between Vocaloid and AI-Generated Music. Mari mengenal teknologi di balik suara digital dan perkembangan musik masa kini.",
-        date: "Isi tanggal seminar",
-        time: "Isi waktu seminar",
-        location: "Isi lokasi seminar",
-        // Isi dengan alamat gambar jika ingin memakai gambar latar.
-        // Contoh: "assets/images/hero.jpg"
+
+        // UBAH INFORMASI SEMINAR DI BAGIAN INI
+        targetDate: "2026-12-12T08:00:00",
+        endDate: "2026-12-12T11:30:00",
+        date: "12 Desember 2026",
+        time: "08.00–11.30 WIB",
+        location: "Auditorium Kampus / Live Zoom",
+
         image: ""
     },
 
@@ -118,7 +95,10 @@ const SITE_CONFIG = {
 };
 
 
-// Membuat elemen HTML dengan aman menggunakan textContent.
+// ==========================================
+// FUNGSI MEMBUAT ELEMEN HTML
+// ==========================================
+
 function createElement(tagName, className, text) {
     const element = document.createElement(tagName);
 
@@ -133,19 +113,26 @@ function createElement(tagName, className, text) {
     return element;
 }
 
-// Mengambil nama file halaman yang sedang dibuka.
+
+// ==========================================
+// MENGAMBIL HALAMAN SAAT INI
+// ==========================================
+
 function getCurrentPage() {
     const fileName = window.location.pathname.split("/").pop();
     return fileName || "index.html";
 }
 
 
+// ==========================================
+// NAVIGASI WEBSITE
+// ==========================================
+
 function setupNavigation() {
     const menuButton = document.querySelector(".menu-toggle");
     const navLinks = document.querySelector(".nav-links");
     const currentPage = getCurrentPage();
 
-    // Memberi tanda pada menu sesuai halaman yang sedang dibuka.
     document.querySelectorAll(".nav-links a").forEach((link) => {
         const linkPage = link.getAttribute("href");
 
@@ -157,7 +144,6 @@ function setupNavigation() {
 
     if (!menuButton || !navLinks) return;
 
-    // Membuka dan menutup menu pada layar kecil.
     menuButton.addEventListener("click", () => {
         const isOpen = navLinks.classList.toggle("active");
 
@@ -169,7 +155,6 @@ function setupNavigation() {
         menuButton.textContent = isOpen ? "✕" : "☰";
     });
 
-    // Menutup menu setelah salah satu tautan dipilih.
     navLinks.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", () => {
             navLinks.classList.remove("active");
@@ -179,7 +164,6 @@ function setupNavigation() {
         });
     });
 
-    // Menutup menu jika pengguna menekan tombol Escape.
     document.addEventListener("keydown", (event) => {
         if (event.key === "Escape") {
             navLinks.classList.remove("active");
@@ -190,6 +174,10 @@ function setupNavigation() {
 }
 
 
+// ==========================================
+// HERO SECTION
+// ==========================================
+
 function setupHero() {
     const hero = document.querySelector(".hero");
     if (!hero) return;
@@ -199,7 +187,9 @@ function setupHero() {
     const description = hero.querySelector(".hero-content > p");
     const infoItems = hero.querySelectorAll(".event-info-item");
 
-    if (label) label.textContent = SITE_CONFIG.hero.label;
+    if (label) {
+        label.textContent = SITE_CONFIG.hero.label;
+    }
 
     if (heading) {
         heading.replaceChildren();
@@ -235,19 +225,140 @@ function setupHero() {
         }
     });
 
-    // Gambar latar bersifat opsional.
     if (SITE_CONFIG.hero.image) {
         hero.style.backgroundImage =
             `linear-gradient(rgba(7,8,22,.55), rgba(7,8,22,.75)), url("${SITE_CONFIG.hero.image}")`;
+
         hero.style.backgroundSize = "cover";
         hero.style.backgroundPosition = "center";
     }
 }
 
 
+// ==========================================
+// COUNTDOWN SEMINAR
+// ==========================================
+
+function setupSeminarCountdown() {
+    const eventInfoItems = document.querySelectorAll(".event-info-item");
+
+    if (eventInfoItems.length < 3) return;
+
+    const dateElement = eventInfoItems[0].querySelector("span");
+    const timeElement = eventInfoItems[1].querySelector("span");
+    const locationElement = eventInfoItems[2].querySelector("span");
+
+    const startTime = new Date(
+        SITE_CONFIG.hero.targetDate
+    ).getTime();
+
+    const endTime = new Date(
+        SITE_CONFIG.hero.endDate
+    ).getTime();
+
+    // Validasi tanggal dan waktu seminar
+    if (
+        !Number.isFinite(startTime) ||
+        !Number.isFinite(endTime) ||
+        endTime <= startTime
+    ) {
+        if (timeElement) {
+            timeElement.textContent = SITE_CONFIG.hero.time;
+        }
+        return;
+    }
+
+    // Menampilkan tanggal seminar
+    if (dateElement) {
+        dateElement.textContent = new Date(
+            startTime
+        ).toLocaleDateString("id-ID", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+    }
+
+    // Menampilkan lokasi seminar
+    if (locationElement) {
+        locationElement.textContent = SITE_CONFIG.hero.location;
+    }
+
+    let countdownInterval = null;
+
+    // Memperbarui countdown setiap detik
+    function updateCountdown() {
+        const now = Date.now();
+
+        if (!timeElement) return;
+
+        // Jika seminar sudah selesai
+        if (now >= endTime) {
+            timeElement.textContent =
+                `${SITE_CONFIG.hero.time} • Seminar selesai`;
+
+            window.clearInterval(countdownInterval);
+            return;
+        }
+
+        // Jika seminar sedang berlangsung
+        if (now >= startTime) {
+            timeElement.textContent =
+                `${SITE_CONFIG.hero.time} • Seminar sedang berlangsung`;
+
+            return;
+        }
+
+        // Menghitung sisa waktu
+        const distance = startTime - now;
+
+        const days = Math.floor(
+            distance / (1000 * 60 * 60 * 24)
+        );
+
+        const hours = Math.floor(
+            (distance % (1000 * 60 * 60 * 24)) /
+            (1000 * 60 * 60)
+        );
+
+        const minutes = Math.floor(
+            (distance % (1000 * 60 * 60)) /
+            (1000 * 60)
+        );
+
+        const seconds = Math.floor(
+            (distance % (1000 * 60)) / 1000
+        );
+
+        const countdownText =
+            `${days} hari ` +
+            `${String(hours).padStart(2, "0")}:` +
+            `${String(minutes).padStart(2, "0")}:` +
+            `${String(seconds).padStart(2, "0")}`;
+
+        timeElement.textContent =
+            `${SITE_CONFIG.hero.time} • ${countdownText} lagi`;
+    }
+
+    // Jalankan pertama kali
+    updateCountdown();
+
+    // Perbarui setiap satu detik
+    countdownInterval = window.setInterval(
+        updateCountdown,
+        1000
+    );
+}
+
+
+// ==========================================
+// SPEAKERS
+// ==========================================
 
 function setupSpeakers() {
     const speakerGrid = document.querySelector(".speaker-grid");
+
     if (!speakerGrid) return;
 
     speakerGrid.replaceChildren();
@@ -257,9 +368,11 @@ function setupSpeakers() {
 
         if (speaker.image) {
             const image = createElement("img");
+
             image.src = speaker.image;
             image.alt = `Foto ${speaker.name}`;
             image.loading = "lazy";
+
             card.append(image);
         }
 
@@ -269,22 +382,31 @@ function setupSpeakers() {
 
         info.append(name, role);
         card.append(info);
+
         speakerGrid.append(card);
     });
 }
 
 
+// ==========================================
+// JADWAL SEMINAR
+// ==========================================
+
 function setupSchedule() {
     const scheduleContainer = document.querySelector(".schedule");
+
     if (!scheduleContainer) return;
 
     scheduleContainer.replaceChildren();
 
     SITE_CONFIG.schedule.forEach((activity) => {
         const item = createElement("div", "schedule-item");
+
         const time = createElement("time", "", activity.time);
         const content = createElement("div");
+
         const title = createElement("h3", "", activity.title);
+
         const description = createElement(
             "p",
             "",
@@ -293,18 +415,26 @@ function setupSchedule() {
 
         content.append(title, description);
         item.append(time, content);
+
         scheduleContainer.append(item);
     });
 }
 
+
+// ==========================================
+// KONTAK
+// ==========================================
+
 function setupContacts() {
     const contactGrid = document.querySelector(".contact-grid");
+
     if (!contactGrid) return;
 
     contactGrid.replaceChildren();
 
     SITE_CONFIG.contacts.forEach((contact) => {
         const card = createElement("article", "contact-card");
+
         const title = createElement("h3", "", contact.title);
 
         let valueElement;
@@ -321,15 +451,19 @@ function setupContacts() {
     });
 }
 
+
+// ==========================================
+// ANIMASI REVEAL
+// ==========================================
+
 function setupRevealAnimation() {
     const revealElements = document.querySelectorAll(".reveal");
 
-    // Jika browser tidak mendukung IntersectionObserver,
-    // tampilkan semua konten agar tidak tersembunyi.
     if (!("IntersectionObserver" in window)) {
         revealElements.forEach((element) => {
             element.classList.add("show");
         });
+
         return;
     }
 
@@ -347,11 +481,19 @@ function setupRevealAnimation() {
         }
     );
 
-    revealElements.forEach((element) => observer.observe(element));
+    revealElements.forEach((element) => {
+        observer.observe(element);
+    });
 }
+
+
+// ==========================================
+// FOOTER
+// ==========================================
 
 function setupFooter() {
     const footerBottom = document.querySelector(".footer-bottom");
+
     if (!footerBottom) return;
 
     const year = new Date().getFullYear();
@@ -364,10 +506,15 @@ function setupFooter() {
     );
 
     if (footerDescription) {
-        footerDescription.textContent = SITE_CONFIG.footer.description;
+        footerDescription.textContent =
+            SITE_CONFIG.footer.description;
     }
 }
 
+
+// ==========================================
+// VALIDASI FORMULIR
+// ==========================================
 
 function setupFormValidation() {
     const forms = document.querySelectorAll("form[data-validate]");
@@ -380,15 +527,16 @@ function setupFormValidation() {
                 return;
             }
 
-            // Jangan menghalangi pengiriman form ke server.
-            // Pesan ini hanya contoh untuk formulir demo.
             const message = form.querySelector("[data-form-message]");
 
             if (message && form.dataset.demo === "true") {
                 event.preventDefault();
+
                 message.textContent =
                     "Formulir berhasil diperiksa. Ini masih mode demo.";
+
                 message.setAttribute("role", "status");
+
                 form.reset();
             }
         });
@@ -396,9 +544,14 @@ function setupFormValidation() {
 }
 
 
+// ==========================================
+// MENJALANKAN SEMUA FUNGSI WEBSITE
+// ==========================================
+
 document.addEventListener("DOMContentLoaded", () => {
     setupNavigation();
     setupHero();
+    setupSeminarCountdown();
     setupSpeakers();
     setupSchedule();
     setupContacts();
@@ -406,95 +559,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setupFooter();
     setupFormValidation();
 
-    console.log("BEHIND THE VOICE: JavaScript berhasil dijalankan.");
+    console.log(
+        "BEHIND THE VOICE: JavaScript berhasil dijalankan."
+    );
 });
-
-// ==========================================
-// DATA & COUNTDOWN INFORMASI SEMINAR
-// ==========================================
-const seminarConfig = {
-  // Format ISO: YYYY-MM-DDTHH:MM:SS (sesuaikan jadwal acara)
-  targetDate: "2026-12-12T08:00:00",
-  waktuTeks: "08.00 – 11.30 WIB",
-  lokasiTeks: "Auditorium Kampus / Live Zoom"
-};
-
-const eventInfoSpans = document.querySelectorAll(".event-info-item span");
-
-if (eventInfoSpans.length >= 3) {
-  const targetTime = new Date(seminarConfig.targetDate).getTime();
-
-  // Format tanggal otomatis ke bahasa Indonesia (contoh: Sabtu, 12 Desember 2026)
-  const formattedDate = new Date(seminarConfig.targetDate).toLocaleDateString("id-ID", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric"
-  });
-
-  // Isi kotak 1 (Tanggal) & kotak 3 (Lokasi)
-  eventInfoSpans[0].textContent = formattedDate;
-  eventInfoSpans[2].textContent = seminarConfig.lokasiTeks;
-
-  // Fungsi update countdown di kotak 2 (Waktu) setiap detik
-  function updateSeminarCountdown() {
-    const now = new Date().getTime();
-    const distance = targetTime - now;
-
-    if (distance <= 0) {
-      eventInfoSpans[1].textContent = `${seminarConfig.waktuTeks} (Sedang Berlangsung)`;
-      return;
-    }
-
-    const days = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, "0");
-    const hours = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, "0");
-    const minutes = String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, "0");
-    const seconds = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, "0");
-
-    eventInfoSpans[1].textContent = `${seminarConfig.waktuTeks} • ${days}d ${hours}h ${minutes}m ${seconds}s`;
-  }
-    (function () {
-  const seminarConfig = {
-    targetDate: "2026-12-12T08:00:00",
-    waktuTeks: "08.00 – 11.30 WIB",
-    lokasiTeks: "Auditorium Kampus / Live Zoom"
-  };
-
-  const eventInfoSpans = document.querySelectorAll(".event-info-item span");
-  if (eventInfoSpans.length < 3) return;
-
-  const formattedDate = new Date(seminarConfig.targetDate).toLocaleDateString("id-ID", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric"
-  });
-
-  eventInfoSpans[0].textContent = formattedDate;
-  eventInfoSpans[2].textContent = seminarConfig.lokasiTeks;
-
-  const targetTime = new Date(seminarConfig.targetDate).getTime();
-
-  function updateSeminarCountdown() {
-    const distance = targetTime - Date.now();
-
-    if (distance <= 0) {
-      eventInfoSpans[1].textContent = seminarConfig.waktuTeks + " (Sedang Berlangsung)";
-      return;
-    }
-
-    const days = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, "0");
-    const hours = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, "0");
-    const minutes = String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, "0");
-    const seconds = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, "0");
-
-    eventInfoSpans[1].textContent = seminarConfig.waktuTeks + " • " + days + "d " + hours + "h " + minutes + "m " + seconds + "s";
-  }
-
-  updateSeminarCountdown();
-  setInterval(updateSeminarCountdown, 1000);
-})();
-
-  updateSeminarCountdown();
-  setInterval(updateSeminarCountdown, 1000);
-}
