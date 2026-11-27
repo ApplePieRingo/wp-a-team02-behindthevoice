@@ -26,12 +26,12 @@ const SITE_CONFIG = {
     speakers: [
         {
             name: "Golden 1",
-            role: "APAKAH PHP ITU PENTING.",
+            role: "Bagaimana teknologi digital sangat mempengaruhi kualitas suara .",
             image: ""
         },
         {
             name: "Joshep 2",
-            role: "SEJARAH PHP.",
+            role: "Seberapa pentingnya teknologi digital dalam dunia musik.",
             image: ""
         },
         {
@@ -72,7 +72,7 @@ const SITE_CONFIG = {
     contacts: [
         {
             title: "Email",
-            value: "JHOSSON15@GMAIL.com",
+            value: "jhosson15@gmail.com",
             link: "mailto:jhosson15@gmail.com"
         },
         {
@@ -82,7 +82,7 @@ const SITE_CONFIG = {
         },
         {
             title: "Instagram",
-            value: "@seminar.ukwms",
+            value: "seminarkelompok@.ukwms",
             link: ""
         }
     ],
