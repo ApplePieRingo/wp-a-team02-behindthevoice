@@ -1,3 +1,4 @@
+
 "use strict";
 
 // ==========================================
@@ -17,7 +18,7 @@ const SITE_CONFIG = {
         endDate: "2026-12-12T11:30:00",
         date: "12 Desember 2026",
         time: "08.00–11.30 WIB",
-        location: "Auditorium Kampus / Live Zoom",
+        location: "Auditorium Kampus Kalijudan / Live Zoom",
 
         image: ""
     },
@@ -25,12 +26,12 @@ const SITE_CONFIG = {
     speakers: [
         {
             name: "Golden 1",
-            role: "Isi jabatan atau bidang keahlian pembicara.",
+            role: "APAKAH PHP ITU PENTING.",
             image: ""
         },
         {
             name: "Joshep 2",
-            role: "Isi jabatan atau bidang keahlian pembicara.",
+            role: "SEJARAH PHP.",
             image: ""
         },
         {
@@ -57,12 +58,12 @@ const SITE_CONFIG = {
             description: "Pengenalan Vocaloid dan AI-Generated Music."
         },
         {
-            time: "10.30",
+            time: "12.30",
             title: "Diskusi dan Tanya Jawab",
             description: "Sesi interaksi bersama pembicara."
         },
         {
-            time: "11.00",
+            time: "01.00",
             title: "Penutup",
             description: "Kesimpulan dan penutupan seminar."
         }
@@ -71,17 +72,17 @@ const SITE_CONFIG = {
     contacts: [
         {
             title: "Email",
-            value: "isi-email-panitia@example.com",
-            link: "mailto:isi-email-panitia@example.com"
+            value: "JHOSSON15@GMAIL.com",
+            link: "mailto:jhosson15@gmail.com"
         },
         {
             title: "WhatsApp",
-            value: "Isi nomor WhatsApp panitia",
+            value: "082213330021",
             link: ""
         },
         {
             title: "Instagram",
-            value: "@username_panitia",
+            value: "@seminar.ukwms",
             link: ""
         }
     ],
