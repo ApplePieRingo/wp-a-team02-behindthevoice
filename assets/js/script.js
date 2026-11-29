@@ -1,9 +1,4 @@
-
 "use strict";
-
-// ==========================================
-// KONFIGURASI WEBSITE BEHIND THE VOICE
-// ==========================================
 
 const SITE_CONFIG = {
     hero: {
@@ -13,7 +8,6 @@ const SITE_CONFIG = {
         description:
             "Understanding the Difference Between Vocaloid and AI-Generated Music. Mari mengenal teknologi di balik suara digital dan perkembangan musik masa kini.",
 
-        // UBAH INFORMASI SEMINAR DI BAGIAN INI
         targetDate: "2026-12-12T08:00:00",
         endDate: "2026-12-12T11:30:00",
         date: "12 Desember 2026",
@@ -94,11 +88,6 @@ const SITE_CONFIG = {
     }
 };
 
-
-// ==========================================
-// FUNGSI MEMBUAT ELEMEN HTML
-// ==========================================
-
 function createElement(tagName, className, text) {
     const element = document.createElement(tagName);
 
@@ -113,20 +102,10 @@ function createElement(tagName, className, text) {
     return element;
 }
 
-
-// ==========================================
-// MENGAMBIL HALAMAN SAAT INI
-// ==========================================
-
 function getCurrentPage() {
     const fileName = window.location.pathname.split("/").pop();
     return fileName || "index.html";
 }
-
-
-// ==========================================
-// NAVIGASI WEBSITE
-// ==========================================
 
 function setupNavigation() {
     const menuButton = document.querySelector(".menu-toggle");
@@ -172,11 +151,6 @@ function setupNavigation() {
         }
     });
 }
-
-
-// ==========================================
-// HERO SECTION
-// ==========================================
 
 function setupHero() {
     const hero = document.querySelector(".hero");
@@ -234,11 +208,6 @@ function setupHero() {
     }
 }
 
-
-// ==========================================
-// COUNTDOWN SEMINAR
-// ==========================================
-
 function setupSeminarCountdown() {
     const eventInfoItems = document.querySelectorAll(".event-info-item");
 
@@ -256,7 +225,6 @@ function setupSeminarCountdown() {
         SITE_CONFIG.hero.endDate
     ).getTime();
 
-    // Validasi tanggal dan waktu seminar
     if (
         !Number.isFinite(startTime) ||
         !Number.isFinite(endTime) ||
@@ -268,7 +236,6 @@ function setupSeminarCountdown() {
         return;
     }
 
-    // Menampilkan tanggal seminar
     if (dateElement) {
         dateElement.textContent = new Date(
             startTime
@@ -280,20 +247,17 @@ function setupSeminarCountdown() {
         });
     }
 
-    // Menampilkan lokasi seminar
     if (locationElement) {
         locationElement.textContent = SITE_CONFIG.hero.location;
     }
 
     let countdownInterval = null;
 
-    // Memperbarui countdown setiap detik
     function updateCountdown() {
         const now = Date.now();
 
         if (!timeElement) return;
 
-        // Jika seminar sudah selesai
         if (now >= endTime) {
             timeElement.textContent =
                 `${SITE_CONFIG.hero.time} • Seminar selesai`;
@@ -302,7 +266,6 @@ function setupSeminarCountdown() {
             return;
         }
 
-        // Jika seminar sedang berlangsung
         if (now >= startTime) {
             timeElement.textContent =
                 `${SITE_CONFIG.hero.time} • Seminar sedang berlangsung`;
@@ -310,7 +273,6 @@ function setupSeminarCountdown() {
             return;
         }
 
-        // Menghitung sisa waktu
         const distance = startTime - now;
 
         const days = Math.floor(
@@ -341,20 +303,13 @@ function setupSeminarCountdown() {
             `${SITE_CONFIG.hero.time} • ${countdownText} lagi`;
     }
 
-    // Jalankan pertama kali
     updateCountdown();
 
-    // Perbarui setiap satu detik
     countdownInterval = window.setInterval(
         updateCountdown,
         1000
     );
 }
-
-
-// ==========================================
-// SPEAKERS
-// ==========================================
 
 function setupSpeakers() {
     const speakerGrid = document.querySelector(".speaker-grid");
@@ -387,11 +342,6 @@ function setupSpeakers() {
     });
 }
 
-
-// ==========================================
-// JADWAL SEMINAR
-// ==========================================
-
 function setupSchedule() {
     const scheduleContainer = document.querySelector(".schedule");
 
@@ -420,11 +370,6 @@ function setupSchedule() {
     });
 }
 
-
-// ==========================================
-// KONTAK
-// ==========================================
-
 function setupContacts() {
     const contactGrid = document.querySelector(".contact-grid");
 
@@ -450,11 +395,6 @@ function setupContacts() {
         contactGrid.append(card);
     });
 }
-
-
-// ==========================================
-// ANIMASI REVEAL
-// ==========================================
 
 function setupRevealAnimation() {
     const revealElements = document.querySelectorAll(".reveal");
@@ -486,11 +426,6 @@ function setupRevealAnimation() {
     });
 }
 
-
-// ==========================================
-// FOOTER
-// ==========================================
-
 function setupFooter() {
     const footerBottom = document.querySelector(".footer-bottom");
 
@@ -510,11 +445,6 @@ function setupFooter() {
             SITE_CONFIG.footer.description;
     }
 }
-
-
-// ==========================================
-// VALIDASI FORMULIR
-// ==========================================
 
 function setupFormValidation() {
     const forms = document.querySelectorAll("form[data-validate]");
@@ -542,11 +472,6 @@ function setupFormValidation() {
         });
     });
 }
-
-
-// ==========================================
-// MENJALANKAN SEMUA FUNGSI WEBSITE
-// ==========================================
 
 document.addEventListener("DOMContentLoaded", () => {
     setupNavigation();
