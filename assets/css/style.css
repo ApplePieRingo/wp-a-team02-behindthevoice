@@ -578,3 +578,12 @@ textarea {
         animation-duration: 0.01ms !important;
     }
 }
+
+/* LOGO NAVBAR */
+.navbar .logo img {
+    width: 400px;
+    height: 100px;
+    object-fit: contain;
+    object-position: left center;
+    display: block;
+}
