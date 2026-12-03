@@ -10,9 +10,10 @@
 
     const isMobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
 
-   
-    // SMOOTH SCROLL LOGIC: Isolated to header & hero title
-       let scrollRaf = null;
+    // =========================================================
+    // SMOOTH SCROLL LOGIC: Isolated to header & hero title only
+    // =========================================================
+    let scrollRaf = null;
 
     function updateScrollProgress() {
         scrollRaf = null;
@@ -42,7 +43,9 @@
     }, { passive: true });
     updateScrollProgress();
 
+    // =========================================================
     // LIVE2D MIKU PEEKER SETUP (Smartphone-optimized)
+    // =========================================================
     PIXI.settings.MIPMAP_TEXTURES = isMobile ? PIXI.MIPMAP_MODES.OFF : PIXI.MIPMAP_MODES.ON;
     PIXI.settings.ROUND_PIXELS = true;
 
