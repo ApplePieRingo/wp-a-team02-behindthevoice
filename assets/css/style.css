@@ -12,6 +12,7 @@
     --container: 1160px;
     --radius: 20px;
     --shadow: 0 18px 55px rgba(0, 0, 0, 0.28);
+    --header-height: 76px;
 }
 
 * {
@@ -22,6 +23,12 @@
 
 html {
     scroll-behavior: smooth;
+}
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
 }
 
 body {
@@ -70,18 +77,33 @@ textarea {
     color: var(--muted);
 }
 
-/* NAVBAR */
+/* NAVBAR (Invisible over Miku at top, smoothly visible after scrolling) */
 .site-header {
-    position: sticky;
+    --header-p: 0;
+    position: fixed;
     top: 0;
+    left: 0;
+    right: 0;
     z-index: 1000;
-    background: rgba(7, 8, 22, 0.88);
+    background: rgba(7, 8, 22, 0.94);
     border-bottom: 1px solid var(--border);
     backdrop-filter: blur(18px);
+    opacity: var(--header-p);
+    pointer-events: none;
+    transform: translateY(calc((1 - var(--header-p)) * -16px));
+    will-change: opacity, transform;
+    transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.35s ease;
+}
+
+.site-header.is-scrolled {
+    pointer-events: auto;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
 }
 
 .navbar {
-    min-height: 76px;
+    min-height: var(--header-height);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -94,10 +116,15 @@ textarea {
     font-size: 1.25rem;
     font-weight: 700;
     letter-spacing: 0.04em;
+    transition: transform 0.35s ease, font-size 0.35s ease;
 }
 
 .logo span {
     color: var(--purple);
+}
+
+.site-header.is-scrolled .logo {
+    font-size: 1.15rem;
 }
 
 .nav-links {
@@ -157,6 +184,111 @@ textarea {
     color: var(--text);
     background: transparent;
     border: 1px solid var(--border);
+}
+
+/* =========================================================
+   MIKU PEEK STAGE & DIVIDER BAR (Zoom-safe + Mobile-optimized)
+   ========================================================= */
+.miku-stage {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(8px, 2vh, 24px);
+    min-height: calc(100vh - 2px);
+    min-height: calc(100dvh - 2px);
+    padding-top: clamp(20px, 4.5dvh, 48px);
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 80% 30%, rgba(126, 34, 206, 0.22), transparent 38%),
+        radial-gradient(circle at 15% 80%, rgba(14, 165, 233, 0.15), transparent 34%);
+}
+
+.miku-hero-header {
+    --scroll-p: 0;
+    position: relative;
+    z-index: 15;
+    width: 100%;
+    text-align: center;
+    transform-origin: top center;
+    transform: scale(calc(1 - var(--scroll-p) * 0.42)) translateY(calc(var(--scroll-p) * -32px));
+    opacity: calc(1 - var(--scroll-p));
+    will-change: transform, opacity;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.miku-hero-title {
+    margin-top: 10px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.4rem, min(9.5vw, 11dvh), 7.4rem);
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+}
+
+.miku-hero-title span {
+    color: var(--purple);
+}
+
+.miku-canvas-wrap {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin-top: auto;
+}
+
+#miku-peeker {
+    width: 100%;
+    max-width: 1800px;
+    height: clamp(260px, 68dvh, 760px);
+    display: block;
+    cursor: pointer;
+    z-index: 12;
+}
+
+/* Divider bar + gripping hands stay anchored to Miku stage */
+.miku-sticky-bar {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    height: 2px;
+}
+
+.miku-grab-bar {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--purple), var(--blue), var(--purple));
+    box-shadow: 0 0 14px rgba(168, 85, 247, 0.7);
+}
+
+.miku-grip-hand {
+    position: absolute;
+    top: -11px;
+    width: clamp(46px, 11.5dvh, 84px);
+    height: auto;
+    z-index: 25;
+    pointer-events: none;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.85));
+}
+
+#miku-hand-left {
+    left: calc(50% - 215px);
+    transform: translateX(-50%);
+}
+
+#miku-hand-right {
+    left: calc(50% + 215px);
+    transform: translateX(-50%) scaleX(-1);
+}
+
+.main-below-bar {
+    position: relative;
+    z-index: 5;
+    background: var(--bg);
 }
 
 /* HERO */
@@ -487,7 +619,34 @@ textarea {
     }
 }
 
+/* Mobile / Touch GPU optimization */
+@media (max-width: 768px), (pointer: coarse) {
+    .site-header {
+        background: rgba(7, 8, 22, 0.98);
+        backdrop-filter: none;
+    }
+
+    .miku-grip-hand {
+        filter: none;
+    }
+}
+
+@media (max-width: 768px) {
+    #miku-peeker {
+        height: clamp(240px, 58dvh, 520px);
+    }
+
+    .miku-grip-hand {
+        width: clamp(42px, 10dvh, 66px);
+        top: -9px;
+    }
+}
+
 @media (max-width: 700px) {
+    :root {
+        --header-height: 68px;
+    }
+
     .navbar {
         min-height: 68px;
     }

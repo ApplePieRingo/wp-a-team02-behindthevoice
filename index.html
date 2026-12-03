@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Halaman utama seminar BEHIND THE VOICE">
+    <title>Home | BEHIND THE VOICE</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+  </head>
+  <body>
+    <header class="site-header" id="site-header">
+      <div class="container navbar">
+        <a class="logo" href="index.html">BEHIND <span>THE VOICE</span></a>
+        <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+        <nav aria-label="Navigasi utama">
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="comparison-learning.html">Comparison &amp; Learning</a></li>
+            <li><a href="speakers-schedule.html">Speakers &amp; Schedule</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a class="btn btn-primary" href="api/registration.php">Register Now</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- FIRST VIEW (Image 1): Large Heading + Miku Peeking Above Bar -->
+    <section class="miku-stage" id="miku-stage">
+      <div class="container miku-hero-header">
+        <div class="hero-label">SEMINAR MUSIK DIGITAL</div>
+        <h1 class="miku-hero-title" id="miku-hero-title">BEHIND <span>THE VOICE</span></h1>
+      </div>
+      <div class="miku-canvas-wrap">
+        <canvas id="miku-peeker"></canvas>
+      </div>
+    </section>
+
+    <!-- STICKY BAR + GRIPPING HANDS (Pins below Navbar on scroll like Image 2) -->
+    <div class="miku-sticky-bar" id="miku-sticky-bar">
+      <div class="miku-grab-bar"></div>
+
+      <!-- Left Hand gripping over the bar -->
+      <svg id="miku-hand-left" class="miku-grip-hand" viewBox="0 0 80 46" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="8" y="8" width="14" height="30" rx="7" fill="#ffe8e0" stroke="#3a282c" stroke-width="2.2" />
+        <rect x="23" y="6" width="14" height="33" rx="7" fill="#ffe8e0" stroke="#3a282c" stroke-width="2.2" />
+        <rect x="38" y="7" width="14" height="32" rx="7" fill="#ffe8e0" stroke="#3a282c" stroke-width="2.2" />
+        <rect x="53" y="10" width="13" height="27" rx="6.5" fill="#ffe8e0" stroke="#3a282c" stroke-width="2.2" />
+        <path d="M11 22 Q15 24 19 22 M26 22 Q30 24 34 22 M41 22 Q45 24 49 22 M56 22 Q59.5 24 63 22"
+              stroke="#d9a79c" stroke-width="1.8" fill="none" stroke-linecap="round" />
+      </svg>
+
+      <!-- Right Hand gripping over the bar -->
+      <svg id="miku-hand-right" class="miku-grip-hand" viewBox="0 0 80 46" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="8" y="8" width="14" height="30" rx="7" fill="#ffe8e0" stroke="#3a282c" stroke-width="2.2" />
+        <rect x="23" y="6" width="14" height="33" rx="7" fill="#ffe8e0" stroke="#3a282c" stroke-width="2.2" />
+        <rect x="38" y="7" width="14" height="32" rx="7" fill="#ffe8e0" stroke="#3a282c" stroke-width="2.2" />
+        <rect x="53" y="10" width="13" height="27" rx="6.5" fill="#ffe8e0" stroke="#3a282c" stroke-width="2.2" />
+        <path d="M11 22 Q15 24 19 22 M26 22 Q30 24 34 22 M41 22 Q45 24 49 22 M56 22 Q59.5 24 63 22"
+              stroke="#d9a79c" stroke-width="1.8" fill="none" stroke-linecap="round" />
+      </svg>
+    </div>
+
+    <!-- CONTENT OF THE WEBSITE -->
+    <main class="main-below-bar">
+      <section class="hero">
+        <div class="container hero-content reveal">
+          <div class="hero-label">SEMINAR MUSIK DIGITAL</div>
+          <h1>BEHIND <span>THE VOICE</span></h1>
+          <p>Understanding the Difference Between Vocaloid and AI-Generated Music. Mari mengenal teknologi di balik suara digital dan perkembangan musik masa kini.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="api/registration.php">Register Now</a>
+            <a class="btn btn-outline" href="about.html">Learn More</a>
+          </div>
+          <div class="event-info">
+            <div class="event-info-item"><strong>Tanggal</strong><span>Isi tanggal seminar</span></div>
+            <div class="event-info-item"><strong>Waktu</strong><span>Isi waktu seminar</span></div>
+            <div class="event-info-item"><strong>Lokasi</strong><span>Isi lokasi seminar</span></div>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container reveal">
+          <div class="section-title">Explore the Seminar</div>
+          <p class="section-description">Temukan materi, pembicara, dan rangkaian kegiatan dalam seminar BEHIND THE VOICE.</p>
+          <div class="card-grid">
+            <article class="glass-card"><h3>About</h3><p>Kenali latar belakang dan tujuan seminar.</p><a href="about.html">Baca selengkapnya →</a></article>
+            <article class="glass-card"><h3>Comparison &amp; Learning</h3><p>Pelajari perbedaan Vocaloid dan musik yang dihasilkan AI.</p><a href="comparison-learning.html">Baca selengkapnya →</a></article>
+            <article class="glass-card"><h3>Speakers &amp; Schedule</h3><p>Lihat pembicara dan jadwal kegiatan seminar.</p><a href="speakers-schedule.html">Baca selengkapnya →</a></article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-content">
+          <div><a class="logo" href="index.html">BEHIND <span>THE VOICE</span></a><p class="section-description">Understanding the Difference Between Vocaloid and AI-Generated Music.</p></div>
+          <p class="section-description">Seminar Musik Digital &amp; Teknologi</p>
+        </div>
+        <div class="footer-bottom">© 2026 BEHIND THE VOICE. All rights reserved.</div>
+      </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+
+    <!-- Live2D Dependencies (must load before miku.js) -->
+    <script src="https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pixi.js@6.5.10/dist/browser/pixi.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/cubism4.min.js"></script>
+
+    <!-- Page-specific script -->
+    <script src="assets/js/miku.js"></script>
+  </body>
+</html>
