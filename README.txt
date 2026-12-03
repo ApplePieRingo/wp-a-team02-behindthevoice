@@ -17,6 +17,7 @@ YANG PERLU DIGANTI
 - Sesuaikan rundown seminar.
 - Ganti email, WhatsApp, dan Instagram panitia di contact.html.
 - Tambahkan gambar ke folder images jika diperlukan.
+- This Website must be perfom on Mobile too.
 
 CATATAN
 Formulir saat ini hanya memeriksa input di browser dan menampilkan pesan.
