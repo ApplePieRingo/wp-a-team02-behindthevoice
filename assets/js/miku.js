@@ -11,7 +11,7 @@
     const isMobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
 
    
-    // SMOOTH SCROLL LOGIC: Isolated to header & hero title only
+    // SMOOTH SCROLL LOGIC: Isolated to header & hero title
        let scrollRaf = null;
 
     function updateScrollProgress() {
