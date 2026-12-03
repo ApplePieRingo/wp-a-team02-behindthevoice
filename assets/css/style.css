@@ -77,6 +77,7 @@ textarea {
     color: var(--muted);
 }
 
+/* Joseph A.D (5803026009) Changes Make a Edit for Navbar */
 /* NAVBAR (Invisible over Miku at top, smoothly visible after scrolling) */
 .site-header {
     --header-p: 0;
@@ -186,9 +187,9 @@ textarea {
     border: 1px solid var(--border);
 }
 
-/* =========================================================
-   MIKU PEEK STAGE & DIVIDER BAR (Zoom-safe + Mobile-optimized)
-   ========================================================= */
+    /*  Joseph A.D (5803026009) Changes Make a and debugging for Mobile
+   MIKU PEEK STAGE & DIVIDER BAR (Zoom-safe + Mobile-optimized) 
+   */
 .miku-stage {
     position: relative;
     z-index: 10;
@@ -250,6 +251,7 @@ textarea {
     z-index: 12;
 }
 
+/* Joseph A.D (5803026009) Changes: */
 /* Divider bar + gripping hands stay anchored to Miku stage */
 .miku-sticky-bar {
     position: relative;
@@ -619,6 +621,7 @@ textarea {
     }
 }
 
+/* Joseph A.D (5803026009) Changes: */
 /* Mobile / Touch GPU optimization */
 @media (max-width: 768px), (pointer: coarse) {
     .site-header {

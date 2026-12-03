@@ -1,9 +1,7 @@
 
 "use strict";
 
-// ==========================================
 // KONFIGURASI WEBSITE BEHIND THE VOICE
-// ==========================================
 
 const SITE_CONFIG = {
     hero: {
@@ -95,9 +93,7 @@ const SITE_CONFIG = {
 };
 
 
-// ==========================================
 // FUNGSI MEMBUAT ELEMEN HTML
-// ==========================================
 
 function createElement(tagName, className, text) {
     const element = document.createElement(tagName);
@@ -114,9 +110,7 @@ function createElement(tagName, className, text) {
 }
 
 
-// ==========================================
 // MENGAMBIL HALAMAN SAAT INI
-// ==========================================
 
 function getCurrentPage() {
     const fileName = window.location.pathname.split("/").pop();
@@ -124,9 +118,7 @@ function getCurrentPage() {
 }
 
 
-// ==========================================
 // NAVIGASI WEBSITE
-// ==========================================
 
 function setupNavigation() {
     const menuButton = document.querySelector(".menu-toggle");
@@ -174,9 +166,7 @@ function setupNavigation() {
 }
 
 
-// ==========================================
 // HERO SECTION
-// ==========================================
 
 function setupHero() {
     const hero = document.querySelector(".hero");
@@ -235,9 +225,7 @@ function setupHero() {
 }
 
 
-// ==========================================
 // COUNTDOWN SEMINAR
-// ==========================================
 
 function setupSeminarCountdown() {
     const eventInfoItems = document.querySelectorAll(".event-info-item");
@@ -352,9 +340,7 @@ function setupSeminarCountdown() {
 }
 
 
-// ==========================================
 // SPEAKERS
-// ==========================================
 
 function setupSpeakers() {
     const speakerGrid = document.querySelector(".speaker-grid");
@@ -388,9 +374,7 @@ function setupSpeakers() {
 }
 
 
-// ==========================================
 // JADWAL SEMINAR
-// ==========================================
 
 function setupSchedule() {
     const scheduleContainer = document.querySelector(".schedule");
@@ -421,9 +405,7 @@ function setupSchedule() {
 }
 
 
-// ==========================================
 // KONTAK
-// ==========================================
 
 function setupContacts() {
     const contactGrid = document.querySelector(".contact-grid");
@@ -452,9 +434,7 @@ function setupContacts() {
 }
 
 
-// ==========================================
 // ANIMASI REVEAL
-// ==========================================
 
 function setupRevealAnimation() {
     const revealElements = document.querySelectorAll(".reveal");
@@ -487,9 +467,7 @@ function setupRevealAnimation() {
 }
 
 
-// ==========================================
 // FOOTER
-// ==========================================
 
 function setupFooter() {
     const footerBottom = document.querySelector(".footer-bottom");
@@ -512,9 +490,7 @@ function setupFooter() {
 }
 
 
-// ==========================================
 // VALIDASI FORMULIR
-// ==========================================
 
 function setupFormValidation() {
     const forms = document.querySelectorAll("form[data-validate]");
@@ -544,9 +520,7 @@ function setupFormValidation() {
 }
 
 
-// ==========================================
 // MENJALANKAN SEMUA FUNGSI WEBSITE
-// ==========================================
 
 document.addEventListener("DOMContentLoaded", () => {
     setupNavigation();

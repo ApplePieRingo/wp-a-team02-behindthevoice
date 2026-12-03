@@ -1,3 +1,4 @@
+// Joseph A.D (5803026009) Changes Added the logic of Miku.
 (async function initSketchLayoutMiku() {
     const canvas = document.getElementById('miku-peeker');
     const leftHand = document.getElementById('miku-hand-left');
@@ -10,9 +11,7 @@
 
     const isMobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
 
-    // =========================================================
     // SMOOTH SCROLL LOGIC: Isolated to header & hero title only
-    // =========================================================
     let scrollRaf = null;
 
     function updateScrollProgress() {
@@ -43,9 +42,7 @@
     }, { passive: true });
     updateScrollProgress();
 
-    // =========================================================
     // LIVE2D MIKU PEEKER SETUP (Smartphone-optimized)
-    // =========================================================
     PIXI.settings.MIPMAP_TEXTURES = isMobile ? PIXI.MIPMAP_MODES.OFF : PIXI.MIPMAP_MODES.ON;
     PIXI.settings.ROUND_PIXELS = true;
 
