@@ -77,18 +77,23 @@ textarea {
     color: var(--muted);
 }
 
-/* Joseph A.D (5803026009) Changes Make a Edit for Navbar */
+/* Joseph A.D (5803026009) Changes Make a Edit for Navbar (Plus With avatar Miku) */
 /* NAVBAR (Invisible over Miku at top, smoothly visible after scrolling) */
 .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(7, 8, 22, 0.94);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+}
+
+.site-header.home-header {
     --header-p: 0;
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
-    z-index: 1000;
-    background: rgba(7, 8, 22, 0.94);
-    border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(18px);
     opacity: var(--header-p);
     pointer-events: none;
     transform: translateY(calc((1 - var(--header-p)) * -16px));
@@ -98,7 +103,7 @@ textarea {
                 box-shadow 0.35s ease;
 }
 
-.site-header.is-scrolled {
+.site-header.home-header.is-scrolled {
     pointer-events: auto;
     box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
 }
@@ -291,6 +296,38 @@ textarea {
     position: relative;
     z-index: 5;
     background: var(--bg);
+}
+
+/*  Joseph A.D (5803026009) Changes: added Border Miku. 
+   ROUNDED MIKU AVATAR WIDGET (4 Sub-pages: style.css palette)
+ */
+.miku-avatar-ring {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 900;
+    width: 224px;
+    height: 224px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 35%, rgba(168, 85, 247, 0.24), var(--surface));
+    border: 2px solid var(--purple);
+    box-shadow:
+        0 0 22px rgba(168, 85, 247, 0.35),
+        0 0 40px rgba(56, 189, 248, 0.16),
+        var(--shadow);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.miku-avatar-ring:hover {
+    transform: translateY(-4px) scale(1.03);
+    border-color: var(--blue);
+}
+
+#miku-avatar {
+    width: 100%;
+    height: 100%;
+    display: block;
 }
 
 /* HERO */
@@ -634,14 +671,29 @@ textarea {
     }
 }
 
-@media (max-width: 768px) {
-    #miku-peeker {
-        height: clamp(240px, 58dvh, 520px);
+/* Android Phones (Portrait & Landscape) + Tablets */
+@media (max-width: 1024px), (pointer: coarse) {
+    .miku-avatar-ring {
+        left: 50%;
+        right: auto;
+        bottom: 14px;
+        transform: translateX(-50%);
+        width: clamp(64px, 15vmin, 110px);
+        height: clamp(64px, 15vmin, 110px);
+        border-width: 3px;
     }
 
-    .miku-grip-hand {
-        width: clamp(42px, 10dvh, 66px);
-        top: -9px;
+    .miku-avatar-ring:hover {
+        transform: translateX(-50%) translateY(-4px) scale(1.03);
+    }
+}
+
+/* Extra compact for small phones & phone landscape */
+@media (max-width: 600px), (max-height: 500px) and (pointer: coarse) {
+    .miku-avatar-ring {
+        bottom: 10px;
+        width: clamp(56px, 14vmin, 78px);
+        height: clamp(56px, 14vmin, 78px);
     }
 }
 

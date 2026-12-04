@@ -1,22 +1,29 @@
-// Joseph A.D (5803026009) Changes Added the logic of Miku.
-(async function initSketchLayoutMiku() {
-    const canvas = document.getElementById('miku-peeker');
+// Joseph A.D (5803026009) Changes Added the logic of Miku. and changes on added Miku avatar logic. and remove some of word.
+(async function initMikuWeb() {
+    const peekerCanvas = document.getElementById('miku-peeker');
+    const avatarCanvas = document.getElementById('miku-avatar');
+    const canvas = peekerCanvas || avatarCanvas;
+    if (!canvas) return;
+
+    const isAvatarMode = !peekerCanvas && !!avatarCanvas;
+    const isMobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
+
     const leftHand = document.getElementById('miku-hand-left');
     const rightHand = document.getElementById('miku-hand-right');
     const siteHeader = document.getElementById('site-header');
     const heroHeader = document.querySelector('.miku-hero-header');
     const mikuStage = document.getElementById('miku-stage');
 
-    if (!canvas) return;
-
-    const isMobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
-
-    // SMOOTH SCROLL LOGIC: Isolated to header & hero title only
+    // =========================================================
+    // HOME PAGE SCROLL LOGIC (Only runs when .home-header exists)
+    // =========================================================
     let scrollRaf = null;
 
     function updateScrollProgress() {
         scrollRaf = null;
-        const stageH = mikuStage ? mikuStage.offsetHeight : window.innerHeight;
+        if (!mikuStage) return;
+
+        const stageH = mikuStage.offsetHeight || window.innerHeight;
         const y = window.scrollY;
 
         const titleEnd = Math.max(160, stageH * 0.35);
@@ -29,47 +36,50 @@
         if (heroHeader) {
             heroHeader.style.setProperty('--scroll-p', titleProgress.toFixed(3));
         }
-        if (siteHeader) {
+        if (siteHeader && siteHeader.classList.contains('home-header')) {
             siteHeader.style.setProperty('--header-p', headerProgress.toFixed(3));
             siteHeader.classList.toggle('is-scrolled', headerProgress > 0.15);
         }
     }
 
-    window.addEventListener('scroll', () => {
-        if (!scrollRaf) {
-            scrollRaf = requestAnimationFrame(updateScrollProgress);
-        }
-    }, { passive: true });
-    updateScrollProgress();
+    if (!isAvatarMode) {
+        window.addEventListener('scroll', () => {
+            if (!scrollRaf) {
+                scrollRaf = requestAnimationFrame(updateScrollProgress);
+            }
+        }, { passive: true });
+        updateScrollProgress();
+    }
 
-    // LIVE2D MIKU PEEKER SETUP (Smartphone-optimized)
+    // =========================================================
+    // LIVE2D MIKU SETUP (Peeker on index.html / Circular Avatar on sub-pages)
+    // =========================================================
     PIXI.settings.MIPMAP_TEXTURES = isMobile ? PIXI.MIPMAP_MODES.OFF : PIXI.MIPMAP_MODES.ON;
     PIXI.settings.ROUND_PIXELS = true;
-
-    const targetResolution = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2);
 
     const app = new PIXI.Application({
         view: canvas,
         autoStart: true,
         transparent: true,
         backgroundAlpha: 0,
-        width: canvas.clientWidth || 1300,
-        height: canvas.clientHeight || 680,
-        resolution: targetResolution,
+        width: canvas.clientWidth || (isAvatarMode ? 112 : 1300),
+        height: canvas.clientHeight || (isAvatarMode ? 112 : 680),
+        resolution: isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2),
         autoDensity: true,
         antialias: !isMobile,
         powerPreference: 'high-performance'
     });
 
-    // Cap mobile FPS to 30 to eliminate smartphone scroll lag & overheating
     if (isMobile && app.ticker) {
         app.ticker.maxFPS = 30;
     }
 
     const modelPath = './assets/Asset Vtuber ( Interactive Web )/RetrynowMiku/VTS Model File/RetrynowMiku.model3.json';
 
+    const avatarCutoff = isMobile ? 0.42 : 0.22;
+
     const poseState = {
-        cutoff: 0.31,
+        cutoff: isAvatarMode ? avatarCutoff : 0.31,
         r0: -26,
         r1: 14,
         l0: 26,
@@ -77,7 +87,7 @@
     };
 
     function updateHandPositions(canvasW, canvasH) {
-        if (!leftHand || !rightHand) return;
+        if (isAvatarMode || !leftHand || !rightHand) return;
         const w = canvasW || canvas.clientWidth || window.innerWidth;
         const h = canvasH || canvas.clientHeight || 500;
         const spread = Math.min(w * 0.36, h * 0.34);
@@ -100,9 +110,9 @@
         app.stage.addChild(model);
         model.anchor.set(0.5, 0);
 
-        const widthStretch = 1.12;
+        const widthStretch = isAvatarMode ? 1.0 : 1.12;
 
-        function layoutGiantMiku() {
+        function layoutMiku() {
             const rect = canvas.getBoundingClientRect();
             const canvasW = rect.width;
             const canvasH = rect.height;
@@ -117,19 +127,18 @@
             const baseScale = fullTargetHeight / nativeHeight;
 
             model.scale.set(baseScale * widthStretch, baseScale);
+            const avatarOffsetY = isMobile ? -canvasH * 0.18 : -canvasH * 0.08;
             model.x = canvasW / 2;
-            model.y = -canvasH * 0.05;
+            model.y = isAvatarMode ? avatarOffsetY : -canvasH * 0.05;
 
             updateHandPositions(canvasW, canvasH);
         }
 
-        layoutGiantMiku();
+        layoutMiku();
 
-        // Pause WebGL ticker when Miku is scrolled off-screen (huge smartphone speedup)
-        if (typeof IntersectionObserver !== 'undefined' && mikuStage) {
+        if (!isAvatarMode && typeof IntersectionObserver !== 'undefined' && mikuStage) {
             const stageObserver = new IntersectionObserver((entries) => {
-                const entry = entries[0];
-                if (entry.isIntersecting) {
+                if (entries[0].isIntersecting) {
                     app.ticker.start();
                 } else {
                     app.ticker.stop();
@@ -138,14 +147,13 @@
             stageObserver.observe(mikuStage);
         }
 
-        // Re-layout cleanly on window resize, browser zoom, and orientation changes
         window.addEventListener('resize', () => {
-            layoutGiantMiku();
-            updateScrollProgress();
+            layoutMiku();
+            if (!isAvatarMode) updateScrollProgress();
         });
 
         if (typeof ResizeObserver !== 'undefined') {
-            const ro = new ResizeObserver(() => layoutGiantMiku());
+            const ro = new ResizeObserver(() => layoutMiku());
             ro.observe(canvas);
         }
 

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Profil pembicara dan jadwal seminar">
-    <title>Speakers & Schedule | BEHIND THE VOICE</title>
+    <title>Speakers &amp; Schedule | BEHIND THE VOICE</title>
     <link rel="stylesheet" href="assets/css/style.css">
   </head>
   <body>
@@ -17,7 +17,7 @@
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="comparison-learning.html">Comparison &amp; Learning</a></li>
-            <li><a href="speakers-schedule.html">Speakers &amp; Schedule</a></li>
+            <li><a href="speakers-schedule.html" class="active">Speakers &amp; Schedule</a></li>
             <li><a href="contact.html">Contact</a></li>
             <li><a class="btn btn-primary" href="api/registration.php">Register Now</a></li>
           </ul>
@@ -48,6 +48,13 @@
         </div>
       </section>
     </main>
+    
+    <!-- Joseph A.D (5803026009) Changes: Make Miku Avatar Widget-->
+    <!-- Rounded Miku Avatar Widget -->
+    <div class="miku-avatar-ring" aria-label="Hatsune Miku Avatar">
+      <canvas id="miku-avatar"></canvas>
+    </div>
+
     <footer class="site-footer">
       <div class="container">
         <div class="footer-content">
@@ -57,6 +64,11 @@
         <div class="footer-bottom">© 2026 BEHIND THE VOICE. All rights reserved.</div>
       </div>
     </footer>
+
     <script src="assets/js/script.js"></script>
+    <script src="https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pixi.js@6.5.10/dist/browser/pixi.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/cubism4.min.js"></script>
+    <script src="assets/js/miku.js"></script>
   </body>
 </html>
