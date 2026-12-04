@@ -49,20 +49,21 @@
         updateScrollProgress();
     }
 
+    const useCrispRender = isAvatarMode || !isMobile;
     // LIVE2D MIKU SETUP (Peeker on index.html / Circular Avatar on sub-pages)
-    PIXI.settings.MIPMAP_TEXTURES = isMobile ? PIXI.MIPMAP_MODES.OFF : PIXI.MIPMAP_MODES.ON;
-    PIXI.settings.ROUND_PIXELS = true;
+    PIXI.settings.MIPMAP_TEXTURES = useCrispRender ? PIXI.MIPMAP_MODES.ON : PIXI.MIPMAP_MODES.OFF;
+    PIXI.settings.ROUND_PIXELS = false;
 
-    const app = new PIXI.Application({
+   const app = new PIXI.Application({
         view: canvas,
         autoStart: true,
         transparent: true,
         backgroundAlpha: 0,
         width: canvas.clientWidth || (isAvatarMode ? 112 : 1300),
         height: canvas.clientHeight || (isAvatarMode ? 112 : 680),
-        resolution: isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2),
+        resolution: useCrispRender ? Math.min(window.devicePixelRatio || 1, 2) : 1,
         autoDensity: true,
-        antialias: !isMobile,
+        antialias: useCrispRender,
         powerPreference: 'high-performance'
     });
 
@@ -72,10 +73,12 @@
 
     const modelPath = './assets/Asset Vtuber ( Interactive Web )/RetrynowMiku/VTS Model File/RetrynowMiku.model3.json';
 
-    const avatarCutoff = isMobile ? 0.42 : 0.22;
+    const avatarConfig = isMobile
+        ? { cutoff: 0.22, offsetY: 0.055 } // Mobile: head + full bow
+        : { cutoff: 0.22, offsetY: 0.055 }; // Computer: head + full bow
 
     const poseState = {
-        cutoff: isAvatarMode ? avatarCutoff : 0.31,
+        cutoff: isAvatarMode ? avatarConfig.cutoff : 0.31,
         r0: -26,
         r1: 14,
         l0: 26,
@@ -97,7 +100,7 @@
 
         if (model.textures) {
             model.textures.forEach((tex) => {
-                tex.baseTexture.mipmap = isMobile ? PIXI.MIPMAP_MODES.OFF : PIXI.MIPMAP_MODES.ON;
+                tex.baseTexture.mipmap = useCrispRender ? PIXI.MIPMAP_MODES.ON : PIXI.MIPMAP_MODES.OFF;
                 tex.baseTexture.scaleMode = PIXI.SCALE_MODES.LINEAR;
                 tex.baseTexture.update();
             });
@@ -113,9 +116,12 @@
             const canvasW = rect.width;
             const canvasH = rect.height;
 
-            if (!canvasW || !canvasH) return;
+            if (!canvasW || !canvasH) {
+                requestAnimationFrame(layoutMiku);
+                return;
+            }
 
-            app.renderer.resolution = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+            app.renderer.resolution = useCrispRender ? Math.min(window.devicePixelRatio || 1, 2) : 1;
             app.renderer.resize(canvasW, canvasH);
 
             const nativeHeight = model.internalModel.originalHeight || model.height;
@@ -123,10 +129,8 @@
             const baseScale = fullTargetHeight / nativeHeight;
 
             model.scale.set(baseScale * widthStretch, baseScale);
-            const avatarOffsetY = isMobile ? -canvasH * 0.18 : -canvasH * 0.08;
             model.x = canvasW / 2;
-            model.y = isAvatarMode ? avatarOffsetY : -canvasH * 0.05;
-
+            model.y = isAvatarMode ? -fullTargetHeight * avatarConfig.offsetY : -canvasH * 0.05;
             updateHandPositions(canvasW, canvasH);
         }
 
