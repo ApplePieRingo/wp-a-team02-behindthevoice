@@ -14,9 +14,7 @@
     const heroHeader = document.querySelector('.miku-hero-header');
     const mikuStage = document.getElementById('miku-stage');
 
-    // =========================================================
     // HOME PAGE SCROLL LOGIC (Only runs when .home-header exists)
-    // =========================================================
     let scrollRaf = null;
 
     function updateScrollProgress() {
@@ -51,9 +49,7 @@
         updateScrollProgress();
     }
 
-    // =========================================================
     // LIVE2D MIKU SETUP (Peeker on index.html / Circular Avatar on sub-pages)
-    // =========================================================
     PIXI.settings.MIPMAP_TEXTURES = isMobile ? PIXI.MIPMAP_MODES.OFF : PIXI.MIPMAP_MODES.ON;
     PIXI.settings.ROUND_PIXELS = true;
 
