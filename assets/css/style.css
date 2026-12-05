@@ -1,0 +1,805 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+    --bg: #070816;
+    --surface: rgba(20, 23, 48, 0.82);
+    --surface-light: rgba(34, 38, 72, 0.72);
+    --purple: #a855f7;
+    --blue: #38bdf8;
+    --text: #f7f7ff;
+    --muted: #a6abc5;
+    --border: rgba(173, 183, 255, 0.18);
+    --container: 72.5rem;
+    --radius: 1.25rem;
+    --shadow: 0 18px 55px rgba(0, 0, 0, 0.28);
+    --header-height: 4.75rem;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+.container {
+    width: min(100% - 2.5rem, var(--container));
+    margin-inline: auto;
+}
+
+.section {
+    padding: 4.75rem 0;
+}
+
+.section-title {
+    margin-bottom: 0.875rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.1;
+}
+
+.section-description {
+    max-width: 42.5rem;
+    color: var(--muted);
+}
+
+/* Joseph A.D (5803026009) Changes Make a Edit for Navbar (Plus With avatar Miku) */
+/* NAVBAR (Invisible over Miku at top, smoothly visible after scrolling) */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(7, 8, 22, 0.94);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+}
+
+.site-header.home-header {
+    --header-p: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    opacity: var(--header-p);
+    pointer-events: none;
+    transform: translateY(calc((1 - var(--header-p)) * -1rem));
+    will-change: opacity, transform;
+    transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.35s ease;
+}
+
+.site-header.home-header.is-scrolled {
+    pointer-events: auto;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+.navbar {
+    min-height: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.logo {
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    transition: transform 0.35s ease, font-size 0.35s ease;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.site-header.is-scrolled .logo {
+    font-size: 1.15rem;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 0.9rem;
+    transition: color 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--blue);
+}
+
+.menu-toggle {
+    display: none;
+    padding: 0.5rem 0.75rem;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 0.625rem;
+    cursor: pointer;
+}
+
+/* BUTTON */
+.btn {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.375rem;
+    border: 0;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn:hover {
+    transform: translateY(-0.1875rem);
+    box-shadow: 0 10px 28px rgba(112, 76, 230, 0.28);
+}
+
+.btn-primary {
+    color: #fff;
+    background: linear-gradient(105deg, #9333ea, #6d5dfc, #0ea5e9);
+}
+
+.btn-outline {
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--border);
+}
+
+/*  Joseph A.D (5803026009) Changes Make a and debugging for Mobile
+   MIKU PEEK STAGE & DIVIDER BAR (Zoom-safe + Mobile-optimized) 
+   */
+.miku-stage {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(0.5rem, 2vh, 1.5rem);
+    min-height: calc(100vh - 2px);
+    min-height: calc(100dvh - 2px);
+    padding-top: clamp(1.25rem, 4.5dvh, 3rem);
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 80% 30%, rgba(126, 34, 206, 0.22), transparent 38%),
+        radial-gradient(circle at 15% 80%, rgba(14, 165, 233, 0.15), transparent 34%);
+}
+
+.miku-hero-header {
+    --scroll-p: 0;
+    position: relative;
+    z-index: 15;
+    width: 100%;
+    text-align: center;
+    transform-origin: top center;
+    transform: scale(calc(1 - var(--scroll-p) * 0.42)) translateY(calc(var(--scroll-p) * -2rem));
+    opacity: calc(1 - var(--scroll-p));
+    will-change: transform, opacity;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.miku-hero-title {
+    margin-top: 0.625rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.4rem, min(9.5vw, 11dvh), 7.4rem);
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+}
+
+.miku-hero-title span {
+    color: var(--purple);
+}
+
+.miku-canvas-wrap {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin-top: auto;
+}
+
+#miku-peeker {
+    width: 100%;
+    max-width: 112.5rem;
+    height: clamp(16.25rem, 68dvh, 47.5rem);
+    display: block;
+    cursor: pointer;
+    z-index: 12;
+}
+
+/* Joseph A.D (5803026009) Changes: */
+/* Divider bar + gripping hands stay anchored to Miku stage */
+.miku-sticky-bar {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    height: 2px;
+}
+
+.miku-grab-bar {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--purple), var(--blue), var(--purple));
+    box-shadow: 0 0 14px rgba(168, 85, 247, 0.7);
+}
+
+.miku-grip-hand {
+    position: absolute;
+    top: -0.6875rem;
+    width: clamp(2.875rem, 11.5dvh, 5.25rem);
+    height: auto;
+    z-index: 25;
+    pointer-events: none;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.85));
+}
+
+#miku-hand-left {
+    left: calc(50% - 13.4375rem);
+    transform: translateX(-50%);
+}
+
+#miku-hand-right {
+    left: calc(50% + 13.4375rem);
+    transform: translateX(-50%) scaleX(-1);
+}
+
+.main-below-bar {
+    position: relative;
+    z-index: 5;
+    background: var(--bg);
+}
+
+/*  Joseph A.D (5803026009) Changes: added Border Miku. 
+   ROUNDED MIKU AVATAR WIDGET (4 Sub-pages: style.css palette)
+ */
+.miku-avatar-ring {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 900;
+    width: 14rem;
+    height: 14rem;
+    border-radius: 50%;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 35%, rgba(168, 85, 247, 0.24), var(--surface));
+    border: 2px solid var(--purple);
+    box-shadow:
+        0 0 22px rgba(168, 85, 247, 0.35),
+        0 0 40px rgba(56, 189, 248, 0.16),
+        var(--shadow);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.miku-avatar-ring:hover {
+    transform: translateY(-0.25rem) scale(1.03);
+    border-color: var(--blue);
+}
+
+#miku-avatar {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* HERO */
+.hero {
+    position: relative;
+    display: flex;
+    min-height: 43.125rem;
+    align-items: center;
+    overflow: hidden;
+    padding: 4.75rem 0 3.625rem;
+    background:
+        radial-gradient(circle at 80% 30%, rgba(126, 34, 206, 0.22), transparent 34%),
+        radial-gradient(circle at 15% 80%, rgba(14, 165, 233, 0.15), transparent 32%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 47.5rem;
+}
+
+.hero h1 {
+    margin: 1.125rem 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(3.25rem, 12vw, 6.8rem);
+    line-height: 0.88;
+    letter-spacing: -0.06em;
+}
+
+.hero h1 span {
+    color: var(--purple);
+}
+
+.hero p {
+    max-width: 38.75rem;
+    margin-bottom: 1.75rem;
+    color: var(--muted);
+    font-size: 1.05rem;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+}
+
+.hero-label {
+    color: var(--blue);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+/* EVENT INFO AND COUNTDOWN */
+.event-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.875rem;
+    margin-top: 2.625rem;
+}
+
+.event-info-item {
+    padding: 1.125rem;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.event-info-item strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--blue);
+}
+
+.event-info-item span {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    max-width: 27.5rem;
+    margin-top: 1.75rem;
+}
+
+.countdown-item {
+    padding: 1rem;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--surface);
+}
+
+.countdown-item strong {
+    display: block;
+    color: var(--blue);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem;
+}
+
+.countdown-item span {
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+/* CARDS AND COMPARISON */
+.card-grid,
+.feature-grid,
+.comparison-grid,
+.speaker-grid,
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.375rem;
+    margin-top: 2rem;
+}
+
+.glass-card,
+.feature-card,
+.info-card,
+.comparison-card,
+.speaker-card,
+.contact-card {
+    overflow: hidden;
+    padding: 1.625rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.glass-card,
+.feature-card,
+.info-card,
+.comparison-card,
+.contact-card {
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.glass-card:hover,
+.feature-card:hover,
+.info-card:hover,
+.comparison-card:hover,
+.contact-card:hover {
+    transform: translateY(-0.3125rem);
+    border-color: rgba(168, 85, 247, 0.55);
+}
+
+.comparison-card h3,
+.feature-card h3,
+.info-card h3 {
+    margin-bottom: 0.75rem;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.comparison-card p,
+.feature-card p,
+.info-card p {
+    color: var(--muted);
+}
+
+.comparison-card.vocaloid {
+    border-top: 3px solid var(--purple);
+}
+
+.comparison-card.ai-music {
+    border-top: 3px solid var(--blue);
+}
+
+/* SPEAKERS AND SCHEDULE */
+.speaker-card {
+    padding: 0;
+}
+
+.speaker-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.speaker-info {
+    padding: 1.25rem;
+}
+
+.speaker-info h3 {
+    margin-bottom: 0.3125rem;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.speaker-info p {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.schedule {
+    display: grid;
+    gap: 0.875rem;
+    margin-top: 1.75rem;
+}
+
+.schedule-item {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 0.9375rem;
+    padding: 1.125rem;
+    border: 1px solid var(--border);
+    border-radius: 0.875rem;
+    background: var(--surface);
+}
+
+.schedule-item time {
+    color: var(--blue);
+    font-weight: 700;
+}
+
+.schedule-item p {
+    color: var(--muted);
+}
+
+/* REGISTRATION FORM */
+.form-section {
+    max-width: 47.5rem;
+    margin: 0 auto;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.form-group {
+    display: grid;
+    gap: 0.5rem;
+    margin-bottom: 1.125rem;
+}
+
+.form-group label {
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    outline: none;
+    background: rgba(5, 7, 22, 0.8);
+    color: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.14);
+}
+
+.form-group textarea {
+    min-height: 7.5rem;
+    resize: vertical;
+}
+
+/* CONTACT AND FOOTER */
+.contact-card h3 {
+    margin-bottom: 0.5rem;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.contact-card p {
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.site-footer {
+    margin-top: 4.375rem;
+    padding: 2.75rem 0 1.375rem;
+    border-top: 1px solid var(--border);
+    background: rgba(4, 5, 17, 0.75);
+}
+
+.footer-content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.75rem;
+}
+
+.footer-bottom {
+    margin-top: 1.875rem;
+    padding-top: 1.125rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+/* REVEAL ANIMATION */
+.reveal {
+    opacity: 0;
+    transform: translateY(1.375rem);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+    .nav-links {
+        gap: 0.875rem;
+    }
+
+    .card-grid,
+    .feature-grid,
+    .comparison-grid,
+    .speaker-grid,
+    .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Joseph A.D (5803026009) Changes: */
+/* Mobile / Touch GPU optimization */
+@media (max-width: 768px), (pointer: coarse) {
+    .site-header {
+        background: rgba(7, 8, 22, 0.98);
+        backdrop-filter: none;
+    }
+
+    .miku-grip-hand {
+        filter: none;
+    }
+}
+
+@media (max-width: 768px) {
+    #miku-peeker {
+        height: clamp(15rem, 58dvh, 32.5rem);
+    }
+
+    .miku-grip-hand {
+        width: clamp(2.625rem, 10dvh, 4.125rem);
+        top: -0.5625rem;
+    }
+}
+
+/* Android Phones (Portrait & Landscape) + Tablets */
+@media (max-width: 1024px), (pointer: coarse) {
+    .miku-avatar-ring {
+        left: 50%;
+        right: auto;
+        bottom: 0.875rem;
+        transform: translateX(-50%);
+        width: clamp(4rem, 15vmin, 6.875rem);
+        height: clamp(4rem, 15vmin, 6.875rem);
+        border-width: 3px;
+    }
+
+    .miku-avatar-ring:hover {
+        transform: translateX(-50%) translateY(-0.25rem) scale(1.03);
+    }
+}
+
+/* Extra compact for small phones & phone landscape */
+@media (max-width: 600px), (max-height: 500px) and (pointer: coarse) {
+    .miku-avatar-ring {
+        bottom: 0.625rem;
+        width: clamp(3.5rem, 14vmin, 4.875rem);
+        height: clamp(3.5rem, 14vmin, 4.875rem);
+    }
+}
+
+@media (max-width: 700px) {
+    :root {
+        --header-height: 4.25rem;
+    }
+
+    .navbar {
+        min-height: 4.25rem;
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 4.25rem;
+        right: 1.25rem;
+        left: 1.25rem;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0.75rem;
+        border: 1px solid var(--border);
+        border-radius: 0.875rem;
+        background: #101229;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 0.75rem;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 4.75rem 0;
+    }
+
+    .event-info {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: min(100% - 1.75rem, var(--container));
+    }
+
+    .section {
+        padding: 3.5rem 0;
+    }
+
+    .card-grid,
+    .feature-grid,
+    .comparison-grid,
+    .speaker-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-section {
+        padding: 1.375rem;
+    }
+
+    .schedule-item {
+        grid-template-columns: 1fr;
+        gap: 0.375rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
