@@ -22,23 +22,22 @@ const SITE_CONFIG = {
     },
 
     speakers: [
-        {
-            name: "Silvester Mahardika 1",
-            role: "Bagaimana teknologi digital sangat mempengaruhi kualitas suara .",
-            image: ""
-        },
-        {
-            name: "Prof. Karol  2",
-            role: "Seberapa pentingnya teknologi digital dalam dunia musik.",
-            image: ""
-        },
-        {
-            name: "Risno Dirga",
-            role: "Moderator seminar.",
-            image: ""
-        }
-    ],
-
+    {
+        name: "Silvester Mahardika 1",
+        role: "Bagaimana teknologi digital sangat mempengaruhi kualitas suara.",
+        image: "assets/images/speakers/silvester.jpg"
+    },
+    {
+        name: "Prof. Karol 2",
+        role: "Seberapa pentingnya teknologi digital dalam dunia musik.",
+        image: "assets/images/speakers/karol.jpg"
+    },
+    {
+        name: "Risno Dirga",
+        role: "Moderator seminar.",
+        image: "assets/images/speakers/risno.jpg"
+    }
+],
     schedule: [
         {
             time: "08.00",
@@ -352,19 +351,33 @@ function setupSpeakers() {
     SITE_CONFIG.speakers.forEach((speaker) => {
         const card = createElement("article", "speaker-card");
 
-        if (speaker.image) {
-            const image = createElement("img");
+        // Menampilkan foto pembicara
+        const image = createElement("img");
 
-            image.src = speaker.image;
-            image.alt = `Foto ${speaker.name}`;
-            image.loading = "lazy";
+        image.src = speaker.image;
+        image.alt = `Foto ${speaker.name}`;
+        image.loading = "lazy";
 
-            card.append(image);
-        }
+        image.onerror = () => {
+            image.style.display = "none";
+        };
 
+        card.append(image);
+
+        // Informasi pembicara
         const info = createElement("div", "speaker-info");
-        const name = createElement("h3", "", speaker.name);
-        const role = createElement("p", "", speaker.role);
+
+        const name = createElement(
+            "h3",
+            "",
+            speaker.name
+        );
+
+        const role = createElement(
+            "p",
+            "",
+            speaker.role
+        );
 
         info.append(name, role);
         card.append(info);
