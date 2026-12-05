@@ -23,17 +23,17 @@ const SITE_CONFIG = {
 
     speakers: [
         {
-            name: "Golden 1",
+            name: "Silvester Mahardika 1",
             role: "Bagaimana teknologi digital sangat mempengaruhi kualitas suara .",
             image: ""
         },
         {
-            name: "Joshep 2",
+            name: "Prof. Karol  2",
             role: "Seberapa pentingnya teknologi digital dalam dunia musik.",
             image: ""
         },
         {
-            name: "Enrico",
+            name: "Risno Dirga",
             role: "Moderator seminar.",
             image: ""
         }
@@ -80,7 +80,7 @@ const SITE_CONFIG = {
         },
         {
             title: "Instagram",
-            value: "seminarkelompok@.ukwms",
+            value: "seminarkelompokteam2@.ukwms",
             link: ""
         }
     ],
