@@ -80,11 +80,7 @@
     <footer class="site-footer">
       <div class="container">
         <div class="footer-content">
-<<<<<<< HEAD
-          <div><a class="logo" href="../index.html">BEHIND <span>THE VOICE</span></a><p class="section-description">Understanding the Difference Between Vocaloid and AI-Generated Music.</p></div>
-=======
           <div><a class="logo" href="index.html">BEHIND <span>THE VOICE</span></a><p class="section-description">Understanding the Difference Between Vocaloid and AI-Generated Music.</p></div>
->>>>>>> origin/master
           <p class="section-description">Seminar Musik Digital &amp; Teknologi</p>
         </div>
         <div class="footer-bottom">© 2026 BEHIND THE VOICE. All rights reserved.</div>
