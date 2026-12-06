@@ -45,11 +45,7 @@
   <body>
     <header class="site-header">
       <div class="container navbar">
-<<<<<<< HEAD
         <a class="logo" href="../index.html">BEHIND <span>THE VOICE</span></a>
-=======
-        <a class="logo" href="index.html">BEHIND <span>THE VOICE</span></a>
->>>>>>> origin/master
         <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
         <nav aria-label="Navigasi utama">
           <ul class="nav-links">
