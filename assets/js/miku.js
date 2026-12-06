@@ -12,7 +12,84 @@
     const rightHand = document.getElementById('miku-hand-right');
     const siteHeader = document.getElementById('site-header');
     const heroHeader = document.querySelector('.miku-hero-header');
+    const heroTitle = document.getElementById('miku-hero-title');
     const mikuStage = document.getElementById('miku-stage');
+    const chatbox = document.getElementById('miku-chatbox');
+
+    // EDITABLE MIKU CHATBOX TEXT (Edit these messages)
+    const mikuMessages = {
+        welcome: 'Welcome to BEHIND THE VOICE! Move around to see me.',
+        headerHover: 'BEHIND THE VOICE explores Vocaloid vs. AI-Generated Music!',
+        lookLeft: 'Looking left — scroll down to explore the seminar details!',
+        lookRight: 'Looking right — ready to join BEHIND THE VOICE?',
+        touchMiku: [ 
+            'Hallo My name is Hatsune Miku, How can i assist you today?',
+            'Did you know? im a human made! not an ai.',
+            'Remember every 31st of August, its My Birthday!'
+        ]
+    };
+
+    let chatSide = 'right';
+    let isHoveringHeader = false;
+    let chatHideTimer = null;
+
+    function setChatboxText(text, duration = 3500) {
+        if (!chatbox) return;
+        chatbox.textContent = text;
+
+        const stageH = mikuStage ? mikuStage.offsetHeight : window.innerHeight;
+        if (window.scrollY < stageH * 0.45) {
+            chatbox.classList.add('is-visible');
+        }
+
+        clearTimeout(chatHideTimer);
+        chatHideTimer = setTimeout(() => {
+            chatbox.classList.remove('is-visible');
+        }, duration);
+    }
+
+    function setChatboxSide(side) {
+        if (!chatbox || chatSide === side) return;
+        chatSide = side;
+        chatbox.classList.toggle('pos-left', side === 'left');
+        chatbox.classList.toggle('pos-right', side === 'right');
+    }
+
+    if (chatbox) {
+        setChatboxText(mikuMessages.welcome);
+
+        let clickIdx = -1;
+        document.addEventListener('pointerdown', (e) => {
+            if (e.target && e.target.closest('#miku-hero-title')) return;
+            if (!mikuMessages.touchMiku || !mikuMessages.touchMiku.length) return;
+
+            const rect = canvas.getBoundingClientRect();
+            const insideMiku =
+                e.clientX >= rect.left &&
+                e.clientX <= rect.right &&
+                e.clientY >= rect.top &&
+                e.clientY <= rect.bottom;
+
+            if (insideMiku) {
+                clickIdx = (clickIdx + 1) % mikuMessages.touchMiku.length;
+                setChatboxText(mikuMessages.touchMiku[clickIdx]);
+            }
+        });
+    }
+
+    if (heroTitle && chatbox) {
+        heroTitle.addEventListener('mouseenter', () => {
+            isHoveringHeader = true;
+            setChatboxText(mikuMessages.headerHover);
+        });
+        heroTitle.addEventListener('mouseleave', () => {
+            isHoveringHeader = false;
+            setChatboxText(mikuMessages.welcome);
+        });
+        heroTitle.addEventListener('click', () => {
+            setChatboxText(mikuMessages.headerHover);
+        });
+    }
 
     // HOME PAGE SCROLL LOGIC (Only runs when .home-header exists)
     let scrollRaf = null;
@@ -38,6 +115,10 @@
             siteHeader.style.setProperty('--header-p', headerProgress.toFixed(3));
             siteHeader.classList.toggle('is-scrolled', headerProgress > 0.15);
         }
+        if (chatbox && y >= stageH * 0.45) {
+            clearTimeout(chatHideTimer);
+            chatbox.classList.remove('is-visible');
+        }
     }
 
     if (!isAvatarMode) {
@@ -54,7 +135,7 @@
     PIXI.settings.MIPMAP_TEXTURES = useCrispRender ? PIXI.MIPMAP_MODES.ON : PIXI.MIPMAP_MODES.OFF;
     PIXI.settings.ROUND_PIXELS = false;
 
-   const app = new PIXI.Application({
+    const app = new PIXI.Application({
         view: canvas,
         autoStart: true,
         transparent: true,
@@ -180,6 +261,17 @@
 
             targetNormX = Math.max(-1, Math.min(1, dx / rangeX));
             targetNormY = Math.max(-1, Math.min(1, dy / rangeY));
+
+            // Move chatbox left or right to follow where Miku is looking
+            if (!isAvatarMode && chatbox && !isMobile) {
+                if (targetNormX > 0.12 && chatSide !== 'right') {
+                    setChatboxSide('right');
+                    if (!isHoveringHeader) setChatboxText(mikuMessages.lookRight);
+                } else if (targetNormX < -0.12 && chatSide !== 'left') {
+                    setChatboxSide('left');
+                    if (!isHoveringHeader) setChatboxText(mikuMessages.lookLeft);
+                }
+            }
         }
 
         window.addEventListener('mousemove', (e) => {
@@ -195,6 +287,7 @@
         window.addEventListener('mouseleave', () => {
             targetNormX = 0;
             targetNormY = 0;
+            if (!isHoveringHeader) setChatboxText(mikuMessages.welcome);
         });
 
         const coreModel = model.internalModel.coreModel;

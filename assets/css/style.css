@@ -198,13 +198,8 @@ textarea {
 .miku-stage {
     position: relative;
     z-index: 10;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    gap: clamp(0.5rem, 2vh, 1.5rem);
-    min-height: calc(100vh - 2px);
-    min-height: calc(100dvh - 2px);
+    height: calc(100vh - 2px);
+    height: calc(100dvh - 2px);
     padding-top: clamp(1.25rem, 4.5dvh, 3rem);
     overflow: hidden;
     background:
@@ -232,6 +227,7 @@ textarea {
     font-size: clamp(2.4rem, min(9.5vw, 11dvh), 7.4rem);
     line-height: 0.92;
     letter-spacing: -0.05em;
+    cursor: pointer;
 }
 
 .miku-hero-title span {
@@ -239,21 +235,63 @@ textarea {
 }
 
 .miku-canvas-wrap {
-    position: relative;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 12;
     width: 100%;
     display: flex;
     justify-content: center;
     align-items: flex-end;
-    margin-top: auto;
 }
 
 #miku-peeker {
     width: 100%;
     max-width: 112.5rem;
-    height: clamp(16.25rem, 68dvh, 47.5rem);
+    height: clamp(16rem, 64dvh, 45rem);
     display: block;
     cursor: pointer;
     z-index: 12;
+}
+
+/* MIKU CHATBOX (Follows cursor left/right, 16px text, style.css palette) */
+.miku-chatbox {
+    position: absolute;
+    top: 14%;
+    left: 50%;
+    z-index: 18;
+    width: max-content;
+    max-width: min(17.5rem, 36vw);
+    padding: 0.875rem 1.125rem;
+    font-size: 1rem; /* 16px */
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--purple);
+    border-radius: 1rem;
+    box-shadow: var(--shadow), 0 0 18px rgba(168, 85, 247, 0.25);
+    backdrop-filter: blur(12px);
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, 0.5rem);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.28s ease,
+                border-color 0.25s ease;
+}
+
+.miku-chatbox.is-visible {
+    opacity: 1;
+}
+
+.miku-chatbox.pos-right {
+    border-color: var(--blue);
+    transform: translate(clamp(5.5rem, 11vw, 10.5rem), 0);
+}
+
+.miku-chatbox.pos-left {
+    border-color: var(--purple);
+    transform: translate(calc(-100% - clamp(5.5rem, 11vw, 10.5rem)), 0);
 }
 
 /* Joseph A.D (5803026009) Changes: */
@@ -659,7 +697,7 @@ textarea {
 }
 
 /* Joseph A.D (5803026009) Changes: */
-/* Mobile / Touch GPU optimization */
+/* Mobile / Touch GPU optimization + Chatbox above Miku's head */
 @media (max-width: 768px), (pointer: coarse) {
     .site-header {
         background: rgba(7, 8, 22, 0.98);
@@ -668,6 +706,24 @@ textarea {
 
     .miku-grip-hand {
         filter: none;
+    }
+
+    .miku-chatbox {
+        top: auto;
+        bottom: calc(100% + 0.35rem);
+        left: 50%;
+        padding: 0.5rem 0.875rem;
+        max-width: min(16.5rem, 82vw);
+        font-size: 1rem; /* 16px */
+        line-height: 1.35;
+        text-align: center;
+        backdrop-filter: none;
+    }
+
+    .miku-chatbox.pos-right,
+    .miku-chatbox.pos-left {
+        border-color: var(--purple);
+        transform: translate(-50%, 0);
     }
 }
 
