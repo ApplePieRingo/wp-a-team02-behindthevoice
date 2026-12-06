@@ -14,19 +14,41 @@
     const heroHeader = document.querySelector('.miku-hero-header');
     const heroTitle = document.getElementById('miku-hero-title');
     const mikuStage = document.getElementById('miku-stage');
-    const chatbox = document.getElementById('miku-chatbox');
+    const chatbox = document.getElementById('miku-chatbox') || document.getElementById('miku-avatar-chatbox');
+    // Easter Egg: Click the Vocaloid card 31 times (Aug 31 = Miku's Birthday)
+    const vocaloidCard = document.querySelector('.comparison-card.vocaloid');
+    if (vocaloidCard) {
+        let vocaloidClicks = 0;
 
+        vocaloidCard.addEventListener('click', () => {
+            vocaloidClicks++;
+            if (vocaloidClicks === 31) {
+                vocaloidClicks = 0;
+                if (chatbox) setChatboxText('Aug 31 Easter Egg unlocked!');
+                window.open('https://youtu.be/3iUgKH8c7p4?si=4455NzA6Ed0-1XyE', '_blank', 'noopener,noreferrer');
+            }
+        });
+    }
+    
     // EDITABLE MIKU CHATBOX TEXT (Edit these messages)
     const mikuMessages = {
-        welcome: 'Welcome to BEHIND THE VOICE! Move around to see me.',
+        welcome: 'Welcome to BEHIND THE VOICE! Move your cursor to look around with me.',
         headerHover: 'BEHIND THE VOICE explores Vocaloid vs. AI-Generated Music!',
         lookLeft: 'Looking left — scroll down to explore the seminar details!',
         lookRight: 'Looking right — ready to join BEHIND THE VOICE?',
-        touchMiku: [ 
+        touchMiku: [
             'Hallo My name is Hatsune Miku, How can i assist you today?',
             'Did you know? im a human made! not an ai.',
             'Remember every 31st of August, its My Birthday!'
-        ]
+        ],
+        navHover: {
+            home: 'Back to the Home page!',
+            about: 'Learn more about the BEHIND THE VOICE seminar.',
+            comparison: 'Compare Vocaloid and AI-Generated Music here!',
+            speakers: 'Meet our speakers and check the event schedule.',
+            contact: 'Got questions? Reach out to the committee here.',
+            register: "Don't forget to sign up!"
+        }
     };
 
     let chatSide = 'right';
@@ -38,7 +60,7 @@
         chatbox.textContent = text;
 
         const stageH = mikuStage ? mikuStage.offsetHeight : window.innerHeight;
-        if (window.scrollY < stageH * 0.45) {
+        if (isAvatarMode || window.scrollY < stageH * 0.45) {
             chatbox.classList.add('is-visible');
         }
 
@@ -56,7 +78,9 @@
     }
 
     if (chatbox) {
-        setChatboxText(mikuMessages.welcome);
+        if (!isAvatarMode) {
+            setChatboxText(mikuMessages.welcome);
+        }
 
         let clickIdx = -1;
         document.addEventListener('pointerdown', (e) => {
@@ -88,6 +112,20 @@
         });
         heroTitle.addEventListener('click', () => {
             setChatboxText(mikuMessages.headerHover);
+        });
+    }
+
+    if (chatbox) {
+        document.querySelectorAll('.nav-links a').forEach((link) => {
+            link.addEventListener('mouseenter', () => {
+                const href = (link.getAttribute('href') || '').toLowerCase();
+                if (href.includes('registration')) setChatboxText(mikuMessages.navHover.register);
+                else if (href.includes('about')) setChatboxText(mikuMessages.navHover.about);
+                else if (href.includes('comparison')) setChatboxText(mikuMessages.navHover.comparison);
+                else if (href.includes('speakers')) setChatboxText(mikuMessages.navHover.speakers);
+                else if (href.includes('contact')) setChatboxText(mikuMessages.navHover.contact);
+                else if (href.includes('index')) setChatboxText(mikuMessages.navHover.home);
+            });
         });
     }
 

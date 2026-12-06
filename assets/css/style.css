@@ -368,6 +368,34 @@ textarea {
     display: block;
 }
 
+/* CHATBOX ABOVE ROUNDED MIKU AVATAR (16px text, style.css palette) */
+.miku-avatar-chatbox {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 16.25rem;
+    z-index: 905;
+    width: max-content;
+    max-width: min(17.5rem, 84vw);
+    padding: 0.75rem 1rem;
+    font-size: 1rem; /* 16px */
+    line-height: 1.45;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--purple);
+    border-radius: 1rem;
+    box-shadow: var(--shadow), 0 0 18px rgba(168, 85, 247, 0.25);
+    backdrop-filter: blur(12px);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(0.5rem);
+    transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.miku-avatar-chatbox.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 /* HERO */
 .hero {
     position: relative;
@@ -753,6 +781,19 @@ textarea {
     .miku-avatar-ring:hover {
         transform: translateX(-50%) translateY(-0.25rem) scale(1.03);
     }
+
+    .miku-avatar-chatbox {
+        left: 50%;
+        right: auto;
+        bottom: calc(clamp(4rem, 15vmin, 6.875rem) + 1.5rem);
+        text-align: center;
+        backdrop-filter: none;
+        transform: translate(-50%, 0.5rem);
+    }
+
+    .miku-avatar-chatbox.is-visible {
+        transform: translate(-50%, 0);
+    }
 }
 
 /* Extra compact for small phones & phone landscape */
@@ -761,6 +802,10 @@ textarea {
         bottom: 0.625rem;
         width: clamp(3.5rem, 14vmin, 4.875rem);
         height: clamp(3.5rem, 14vmin, 4.875rem);
+    }
+
+    .miku-avatar-chatbox {
+        bottom: calc(clamp(3.5rem, 14vmin, 4.875rem) + 1.25rem);
     }
 }
 
