@@ -25,17 +25,29 @@ const SITE_CONFIG = {
     {
         name: "Silvester Mahardika 1",
         role: "Bagaimana teknologi digital sangat mempengaruhi kualitas suara.",
+<<<<<<< HEAD
         image: "assets/images/speakers/silvester.jpg"
+=======
+        image: "assets/images/speakers/silvester.png"
+>>>>>>> origin/master
     },
     {
         name: "Prof. Karol 2",
         role: "Seberapa pentingnya teknologi digital dalam dunia musik.",
+<<<<<<< HEAD
         image: "assets/images/speakers/karol.jpg"
+=======
+        image: "assets/images/speakers/karol.png"
+>>>>>>> origin/master
     },
     {
         name: "Risno Dirga",
         role: "Moderator seminar.",
+<<<<<<< HEAD
         image: "assets/images/speakers/risno.jpg"
+=======
+        image: "assets/images/speakers/risno.png"
+>>>>>>> origin/master
     }
 ],
     schedule: [
