@@ -1,10 +1,12 @@
+/* Mengambil jenis font Inter dan Space Grotesk dari Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 
+/* Menyimpan variabel warna dan ukuran yang digunakan pada website */
 :root {
-    --bg: #070816;
-    --surface: rgba(20, 23, 48, 0.82);
-    --surface-light: rgba(34, 38, 72, 0.72);
-    --purple: #a855f7;
+    --bg: #070816; /* Warna latar belakang utama website */
+    --surface: rgba(20, 23, 48, 0.82);  /* Warna latar belakang kartu */
+    --surface-light: rgba(34, 38, 72, 0.72);  /* Warna permukaan yang lebih terang */
+    --purple: #a855f7; 
     --blue: #38bdf8;
     --text: #f7f7ff;
     --muted: #a6abc5;
@@ -821,4 +823,52 @@ textarea {
     align-items: flex-start;
     padding: 25px;
     border-radius: 20px;
+}
+
+/* HERO LAYOUT */
+.hero .hero-container {
+    width: min(100% - 2.5rem, var(--container));
+}
+
+.hero-layout {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 2.5rem;
+    width: 100%;
+}
+
+.hero .hero-content {
+    max-width: none;
+}
+
+.hero-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 35rem;
+    max-height: 34rem;
+    object-fit: contain;
+    filter: drop-shadow(0 0 25px rgba(168, 85, 247, 0.2));
+}
+
+.hero .event-info {
+    margin-top: 2.5rem;
+}
+
+/* RESPONSIVE HERO */
+@media (max-width: 700px) {
+    .hero-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .hero-image img {
+        max-height: 25rem;
+    }
 }
