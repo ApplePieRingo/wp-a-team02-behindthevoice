@@ -40,13 +40,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Formulir pendaftaran seminar BEHIND THE VOICE">
     <title>Registration | BEHIND THE VOICE</title>
-    <link rel="icon" type="image/png" href="assets/images/favicon6.png">
     <link rel="stylesheet" href="../assets/css/style.css">
   </head>
   <body>
     <header class="site-header">
       <div class="container navbar">
-        <a class="logo" href="../index.html">BEHIND <span>THE VOICE</span></a>
+        <a class="logo" href="index.html">BEHIND <span>THE VOICE</span></a>
         <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
         <nav aria-label="Navigasi utama">
           <ul class="nav-links">
