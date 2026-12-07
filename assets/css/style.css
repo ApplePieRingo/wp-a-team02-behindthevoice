@@ -28,12 +28,21 @@ html {
     scroll-behavior: smooth;
 }
 /* Mencegah halaman melebar ke samping akibat elemen yang melebihi lebar layar. */
-/* Mengatur tampilan dasar halaman, termasuk tinggi minimum, warna latar, warna teks, jenis font, dan jarak antarbaris. */
+/* Mengatur tampilan dasar halaman, termasuk tinggi minimum, warna latar, warna teks, jenis font, dan jarak antarbaris. 
+    tambahan scroll bar dihilangkan agar tidak terlihat jelek.*/
 html,
 body {
     max-width: 100%;
     overflow-x: clip;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* Edge / IE */
 }
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Android */
+}
+
 /* Mengatur tampilan dasar halaman, termasuk tinggi minimum, warna latar, warna teks, jenis font, dan jarak antarbaris. */
 body {
     min-height: 100vh;
