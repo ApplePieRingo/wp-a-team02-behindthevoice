@@ -66,7 +66,7 @@
           <div class="hero-label">JOIN THE SEMINAR</div>
           <h1 class="section-title">Formulir Registrasi</h1>
           <p class="section-description">Silakan isi data berikut untuk mendaftar seminar BEHIND THE VOICE.</p>
-          <form class="form-section" id="registrationForm" method="POST">
+          <form class="form-section" id="registrationForm" method="POST" style="margin-top: 30px;">
             <div class="form-group"><label for="name">Nama lengkap</label><input id="name" name="name" type="text" placeholder="Masukkan nama lengkap" required></div>
             <div class="form-group"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="nama@email.com" required></div>
             <div class="form-group"><label for="phone">Nomor WhatsApp</label><input id="phone" name="phone" type="tel" placeholder="Masukkan nomor WhatsApp" required></div>
@@ -88,5 +88,6 @@
       </div>
     </footer>
     <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/registration.js"></script>
   </body>
 </html>
