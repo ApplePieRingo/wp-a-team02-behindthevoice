@@ -40,13 +40,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Formulir pendaftaran seminar BEHIND THE VOICE">
     <title>Registration | BEHIND THE VOICE</title>
-    <link rel="icon" type="image/png" href="assets/images/favicon6.png">
     <link rel="stylesheet" href="../assets/css/style.css">
   </head>
   <body>
     <header class="site-header">
       <div class="container navbar">
-        <a class="logo" href="../index.html">BEHIND <span>THE VOICE</span></a>
+        <a class="logo" href="index.html">BEHIND <span>THE VOICE</span></a>
         <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
         <nav aria-label="Navigasi utama">
           <ul class="nav-links">
@@ -66,7 +65,7 @@
           <div class="hero-label">JOIN THE SEMINAR</div>
           <h1 class="section-title">Formulir Registrasi</h1>
           <p class="section-description">Silakan isi data berikut untuk mendaftar seminar BEHIND THE VOICE.</p>
-          <form class="form-section" id="registrationForm" method="POST">
+          <form class="form-section" id="registrationForm" method="POST" style="margin-top: 30px;">
             <div class="form-group"><label for="name">Nama lengkap</label><input id="name" name="name" type="text" placeholder="Masukkan nama lengkap" required></div>
             <div class="form-group"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="nama@email.com" required></div>
             <div class="form-group"><label for="phone">Nomor WhatsApp</label><input id="phone" name="phone" type="tel" placeholder="Masukkan nomor WhatsApp" required></div>
