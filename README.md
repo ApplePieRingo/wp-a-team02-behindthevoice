@@ -35,15 +35,15 @@ A responsive multi-page web application built by **Team 02 (Class WP-A)** for th
 > Replace the placeholder paths below with your captured screenshots in `docs/screenshots/` (or `assets/images/`).
 
 ### Desktop (`1280px`)
-[docs/screenshots/1.png]
-[docs/screenshots/2.png]
-[docs/screenshots/3.png]
+[assets/images/Screenshots/1.png]
+[assets/images/Screenshots/2.png]
+[assets/images/Screenshots/3.png]
 
 ### Mobile (`360px`)
 <p align="center">
-  <img src="docs/screenshots/m1.png" alt="Home Page Mobile" width="260">
-  <img src="docs/screenshots/m2.png" alt="About Page Mobile" width="260">
-  <img src="docs/screenshots/m3.png" alt="Registration Form Mobile" width="260">
+  <img src="assets/images/Screenshots/m1.png" alt="Home Page Mobile" width="260">
+  <img src="assets/images/Screenshots/m2.png" alt="About Page Mobile" width="260">
+  <img src="assets/images/Screenshots/m3.png" alt="Registration Form Mobile" width="260">
 </p>
 
 ## Feature and Page Ownership
