@@ -92,8 +92,9 @@ const SITE_CONFIG = {
 };
 
 
-// FUNGSI MEMBUAT ELEMEN HTML
 
+// FUNGSI MEMBUAT ELEMEN HTML
+// Digunakan untuk membuat elemen HTML baru, menambahkan class dan teks.
 function createElement(tagName, className, text) {
     const element = document.createElement(tagName);
 
@@ -110,7 +111,7 @@ function createElement(tagName, className, text) {
 
 
 // MENGAMBIL HALAMAN SAAT INI
-
+// Digunakan untuk mengetahui halaman website yang sedang dibuka.
 function getCurrentPage() {
     const fileName = window.location.pathname.split("/").pop();
     return fileName || "index.html";
@@ -118,7 +119,8 @@ function getCurrentPage() {
 
 
 // NAVIGASI WEBSITE
-
+// Digunakan untuk mengatur menu navigasi, menandai halaman aktif,
+// dan mengatur tampilan menu pada perangkat mobile.
 function setupNavigation() {
     const menuButton = document.querySelector(".menu-toggle");
     const navLinks = document.querySelector(".nav-links");
@@ -166,7 +168,8 @@ function setupNavigation() {
 
 
 // HERO SECTION
-
+// Digunakan untuk menampilkan judul, deskripsi, informasi acara,
+// dan gambar utama pada halaman website.
 function setupHero() {
     const hero = document.querySelector(".hero");
     if (!hero) return;
@@ -225,7 +228,9 @@ function setupHero() {
 
 
 // COUNTDOWN SEMINAR
-
+// Digunakan untuk menampilkan hitung mundur menuju seminar,
+// serta memberikan informasi jika seminar sedang berlangsung
+// atau sudah selesai.
 function setupSeminarCountdown() {
     const eventInfoItems = document.querySelectorAll(".event-info-item");
 
@@ -340,7 +345,8 @@ function setupSeminarCountdown() {
 
 
 // SPEAKERS
-
+// Digunakan untuk menampilkan daftar pembicara seminar,
+// mulai dari foto, nama, hingga informasi pekerjaan atau jabatan.
 function setupSpeakers() {
     const speakerGrid = document.querySelector(".speaker-grid");
 
@@ -388,7 +394,8 @@ function setupSpeakers() {
 
 
 // JADWAL SEMINAR
-
+// Digunakan untuk menampilkan susunan kegiatan seminar,
+// termasuk waktu, judul kegiatan, dan deskripsinya.
 function setupSchedule() {
     const scheduleContainer = document.querySelector(".schedule");
 
@@ -419,7 +426,8 @@ function setupSchedule() {
 
 
 // KONTAK
-
+// Digunakan untuk menampilkan informasi kontak seminar,
+// serta membuat tautan yang bisa diklik jika tersedia.
 function setupContacts() {
     const contactGrid = document.querySelector(".contact-grid");
 
@@ -448,7 +456,8 @@ function setupContacts() {
 
 
 // ANIMASI REVEAL
-
+// Digunakan untuk memberikan efek animasi saat elemen website
+// muncul ketika pengguna menggulir halaman.
 function setupRevealAnimation() {
     const revealElements = document.querySelectorAll(".reveal");
 
@@ -481,7 +490,8 @@ function setupRevealAnimation() {
 
 
 // FOOTER
-
+// Digunakan untuk menampilkan informasi hak cipta,
+// tahun secara otomatis, dan deskripsi pada bagian bawah website.
 function setupFooter() {
     const footerBottom = document.querySelector(".footer-bottom");
 
@@ -504,7 +514,8 @@ function setupFooter() {
 
 
 // VALIDASI FORMULIR
-
+// Digunakan untuk memeriksa apakah formulir sudah diisi
+// sesuai ketentuan sebelum diproses.
 function setupFormValidation() {
     const forms = document.querySelectorAll("form[data-validate]");
 
@@ -534,7 +545,8 @@ function setupFormValidation() {
 
 
 // MENJALANKAN SEMUA FUNGSI WEBSITE
-
+// Digunakan untuk menjalankan seluruh fungsi JavaScript
+// setelah halaman HTML selesai dimuat.
 document.addEventListener("DOMContentLoaded", () => {
     setupNavigation();
     setupHero();
