@@ -32,7 +32,7 @@
     
     // EDITABLE MIKU CHATBOX TEXT (Edit these messages)
     const mikuMessages = {
-        welcome: 'Welcome to BEHIND THE VOICE! Move your cursor to look around with me.',
+        welcome: 'Welcome to BEHIND THE VOICE! Move your hand around me!.',
         headerHover: 'BEHIND THE VOICE explores Vocaloid vs. AI-Generated Music!',
         lookLeft: 'Looking left — scroll down to explore the seminar details!',
         lookRight: 'Looking right — ready to join BEHIND THE VOICE?',
