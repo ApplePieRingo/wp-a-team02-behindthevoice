@@ -1,5 +1,3 @@
-# BEHIND THE VOICE
-
 Hallo, if you're read this i need your attention to read all of this.
 This project is made by 
 
