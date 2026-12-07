@@ -1,10 +1,12 @@
+/* Mengambil jenis font Inter dan Space Grotesk dari Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 
+/* Menyimpan variabel warna dan ukuran yang digunakan pada website */
 :root {
-    --bg: #070816;
-    --surface: rgba(20, 23, 48, 0.82);
-    --surface-light: rgba(34, 38, 72, 0.72);
-    --purple: #a855f7;
+    --bg: #070816; /* Warna latar belakang utama website */
+    --surface: rgba(20, 23, 48, 0.82);  /* Warna latar belakang kartu */
+    --surface-light: rgba(34, 38, 72, 0.72);  /* Warna permukaan yang lebih terang */
+    --purple: #a855f7; 
     --blue: #38bdf8;
     --text: #f7f7ff;
     --muted: #a6abc5;
@@ -15,22 +17,24 @@
     --header-height: 4.75rem;
 }
 
+/* Mengatur semua elemen agar ukuran kotak, margin, dan padding lebih mudah dikendalikan. */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
-
+/* Mengaktifkan perpindahan scroll yang halus ketika pengguna menuju bagian tertentu melalui tautan halaman. */
 html {
     scroll-behavior: smooth;
 }
-
+/* Mencegah halaman melebar ke samping akibat elemen yang melebihi lebar layar. */
+/* Mengatur tampilan dasar halaman, termasuk tinggi minimum, warna latar, warna teks, jenis font, dan jarak antarbaris. */
 html,
 body {
     max-width: 100%;
     overflow-x: clip;
 }
-
+/* Mengatur tampilan dasar halaman, termasuk tinggi minimum, warna latar, warna teks, jenis font, dan jarak antarbaris. */
 body {
     min-height: 100vh;
     background: var(--bg);
@@ -38,40 +42,40 @@ body {
     font-family: 'Inter', sans-serif;
     line-height: 1.6;
 }
-
+/* Membuat gambar tampil sebagai blok dan membatasi lebarnya agar tidak melebihi elemen induk. */
 img {
     display: block;
     max-width: 100%;
 }
-
+/* Membuat tautan mengikuti warna teks di sekitarnya dan menghilangkan garis bawah bawaan. */
 a {
     color: inherit;
     text-decoration: none;
 }
-
+/* Menyamakan jenis font pada tombol dan elemen formulir dengan font halaman. */
 button,
 input,
 select,
 textarea {
     font: inherit;
 }
-
+/* Membatasi lebar konten dan membuatnya berada di tengah halaman dengan jarak sisi yang responsif. */
 .container {
     width: min(100% - 2.5rem, var(--container));
     margin-inline: auto;
 }
-
+/* Memberikan jarak atas dan bawah pada setiap bagian utama halaman. */
 .section {
     padding: 4.75rem 0;
 }
-
+/* Mengatur jarak, jenis font, ukuran responsif, dan tinggi baris judul bagian. */
 .section-title {
     margin-bottom: 0.875rem;
     font-family: 'Space Grotesk', sans-serif;
     font-size: clamp(2rem, 5vw, 3.2rem);
     line-height: 1.1;
 }
-
+/* Membatasi lebar deskripsi bagian dan menggunakan warna teks sekunder agar mudah dibaca. */
 .section-description {
     max-width: 42.5rem;
     color: var(--muted);
@@ -162,6 +166,7 @@ textarea {
 }
 
 /* BUTTON */
+/* Membentuk tombol dengan tata letak fleksibel, ukuran minimum, jarak dalam, sudut membulat, dan efek transisi. */
 .btn {
     display: inline-flex;
     min-height: 3rem;
@@ -175,17 +180,17 @@ textarea {
     cursor: pointer;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-
+/* Memberikan efek tombol sedikit terangkat dan bayangan ketika kursor diarahkan ke tombol. */
 .btn:hover {
     transform: translateY(-0.1875rem);
     box-shadow: 0 10px 28px rgba(112, 76, 230, 0.28);
 }
-
+/* Memberikan tampilan tombol utama dengan teks putih dan gradasi ungu ke biru. */
 .btn-primary {
     color: #fff;
     background: linear-gradient(105deg, #9333ea, #6d5dfc, #0ea5e9);
 }
-
+/* Membuat tombol sekunder transparan dengan teks terang dan garis tepi tipis. */
 .btn-outline {
     color: var(--text);
     background: transparent;
@@ -397,6 +402,7 @@ textarea {
 }
 
 /* HERO */
+/* Bagian utama halaman (Hero): mengatur posisi, ukuran, jarak, dan efek cahaya pada area pembuka website. */
 .hero {
     position: relative;
     display: flex;
@@ -408,13 +414,13 @@ textarea {
         radial-gradient(circle at 80% 30%, rgba(126, 34, 206, 0.22), transparent 34%),
         radial-gradient(circle at 15% 80%, rgba(14, 165, 233, 0.15), transparent 32%);
 }
-
+/* Mengatur posisi dan lebar maksimal isi teks pada bagian Hero. */
 .hero-content {
     position: relative;
     z-index: 1;
     max-width: 47.5rem;
 }
-
+/* Mengatur tampilan judul utama agar besar dan menggunakan font khusus. */
 .hero h1 {
     margin: 1.125rem 0;
     font-family: 'Space Grotesk', sans-serif;
@@ -422,24 +428,24 @@ textarea {
     line-height: 0.88;
     letter-spacing: -0.06em;
 }
-
+/* Memberi warna ungu pada bagian teks judul yang dibungkus tag span. */
 .hero h1 span {
     color: var(--purple);
 }
-
+/* Mengatur lebar, jarak, warna, dan ukuran paragraf penjelasan di Hero. */
 .hero p {
     max-width: 38.75rem;
     margin-bottom: 1.75rem;
     color: var(--muted);
     font-size: 1.05rem;
 }
-
+/* Mengatur susunan tombol pada Hero agar bisa berpindah baris jika ruang tidak cukup. */
 .hero-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.875rem;
 }
-
+/* Mengatur label kecil di atas judul, termasuk warna biru dan huruf kapital. */
 .hero-label {
     color: var(--blue);
     font-size: 0.82rem;
@@ -449,31 +455,32 @@ textarea {
 }
 
 /* EVENT INFO AND COUNTDOWN */
+/* Bagian informasi acara: menyusun informasi acara menjadi tiga kolom dengan jarak antar kolom. */
 .event-info {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 0.875rem;
     margin-top: 2.625rem;
 }
-
+/* Mengatur tampilan kotak untuk setiap informasi acara. */
 .event-info-item {
     padding: 1.125rem;
     border: 1px solid var(--border);
     border-radius: 1rem;
     background: rgba(255, 255, 255, 0.035);
 }
-
+/* Menampilkan teks penting pada informasi acara dalam bentuk blok dan warna biru. */
 .event-info-item strong {
     display: block;
     margin-bottom: 0.25rem;
     color: var(--blue);
 }
-
+/* Mengatur warna dan ukuran teks keterangan informasi acara. */
 .event-info-item span {
     color: var(--muted);
     font-size: 0.9rem;
 }
-
+/* Bagian hitung mundur: menyusun kotak countdown menjadi dua kolom. */
 .countdown {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -481,7 +488,7 @@ textarea {
     max-width: 27.5rem;
     margin-top: 1.75rem;
 }
-
+/* Mengatur tampilan setiap kotak angka countdown. */
 .countdown-item {
     padding: 1rem;
     text-align: center;
@@ -489,14 +496,14 @@ textarea {
     border-radius: 1rem;
     background: var(--surface);
 }
-
+/* Mengatur angka countdown agar terlihat menonjol. */
 .countdown-item strong {
     display: block;
     color: var(--blue);
     font-family: 'Space Grotesk', sans-serif;
     font-size: 2rem;
 }
-
+/* Mengatur label waktu seperti hari, jam, atau menit. */
 .countdown-item span {
     color: var(--muted);
     font-size: 0.8rem;
@@ -504,6 +511,7 @@ textarea {
 }
 
 /* CARDS AND COMPARISON */
+/* Mengatur susunan beberapa jenis card menjadi tiga kolom dengan jarak yang sama. */
 .card-grid,
 .feature-grid,
 .comparison-grid,
@@ -514,12 +522,13 @@ textarea {
     gap: 1.375rem;
     margin-top: 2rem;
 }
-
+/* Mengatur tampilan dasar card: isi tidak keluar, jarak dalam, garis tepi, sudut, warna, dan bayangan. */
 .glass-card,
 .feature-card,
 .info-card,
 .comparison-card,
 .speaker-card,
+/* Bagian kartu kontak: membuat isi berada di tengah dan memberi latar gradasi gelap. */
 .contact-card {
     overflow: hidden;
     padding: 1.625rem;
@@ -528,7 +537,7 @@ textarea {
     background: var(--surface);
     box-shadow: var(--shadow);
 }
-
+/* Memberi efek transisi halus ketika card berubah tampilan. */
 .glass-card,
 .feature-card,
 .info-card,
@@ -536,7 +545,7 @@ textarea {
 .contact-card {
     transition: transform 0.25s ease, border-color 0.25s ease;
 }
-
+/* Efek saat kursor diarahkan ke card: card sedikit terangkat dan garis tepinya berubah warna. */
 .glass-card:hover,
 .feature-card:hover,
 .info-card:hover,
@@ -545,59 +554,60 @@ textarea {
     transform: translateY(-0.3125rem);
     border-color: rgba(168, 85, 247, 0.55);
 }
-
+/* Mengatur jarak bawah dan jenis font untuk judul di dalam card. */
 .comparison-card h3,
 .feature-card h3,
 .info-card h3 {
     margin-bottom: 0.75rem;
     font-family: 'Space Grotesk', sans-serif;
 }
-
+/* Mengubah warna paragraf di dalam card menjadi warna teks sekunder. */
 .comparison-card p,
 .feature-card p,
 .info-card p {
     color: var(--muted);
 }
-
+/* Memberi garis ungu di bagian atas card Vocaloid sebagai pembeda. */
 .comparison-card.vocaloid {
     border-top: 3px solid var(--purple);
 }
-
+/* Memberi garis biru di bagian atas card AI Music sebagai pembeda. */
 .comparison-card.ai-music {
     border-top: 3px solid var(--blue);
 }
 
 /* SPEAKERS AND SCHEDULE */
+/* Menghilangkan jarak dalam card pembicara agar gambar dapat memenuhi bagian atas card. */
 .speaker-card {
     padding: 0;
 }
-
+/* Mengatur gambar pembicara agar memenuhi lebar card dengan rasio 4:3 dan tidak gepeng. */
 .speaker-card img {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
 }
-
+/* Memberi jarak di sekitar nama dan deskripsi pembicara. */
 .speaker-info {
     padding: 1.25rem;
 }
-
+/* Mengatur jarak dan font untuk nama pembicara. */
 .speaker-info h3 {
     margin-bottom: 0.3125rem;
     font-family: 'Space Grotesk', sans-serif;
 }
-
+/* Mengatur warna dan ukuran teks deskripsi pembicara. */
 .speaker-info p {
     color: var(--muted);
     font-size: 0.9rem;
 }
-
+/* Bagian jadwal acara: menyusun daftar jadwal secara vertikal dengan jarak antar item. */
 .schedule {
     display: grid;
     gap: 0.875rem;
     margin-top: 1.75rem;
 }
-
+/* Mengatur setiap baris jadwal menjadi dua kolom, yaitu waktu dan keterangan. */
 .schedule-item {
     display: grid;
     grid-template-columns: 6rem 1fr;
@@ -607,17 +617,18 @@ textarea {
     border-radius: 0.875rem;
     background: var(--surface);
 }
-
+/* Memberi warna biru dan teks tebal pada informasi waktu. */
 .schedule-item time {
     color: var(--blue);
     font-weight: 700;
 }
-
+/* Mengatur warna teks keterangan jadwal. */
 .schedule-item p {
     color: var(--muted);
 }
 
 /* REGISTRATION FORM */
+/* Bagian formulir pendaftaran: membatasi lebar dan memberi tampilan kotak pada formulir. */
 .form-section {
     max-width: 47.5rem;
     margin: 0 auto;
@@ -627,19 +638,20 @@ textarea {
     background: var(--surface);
     box-shadow: var(--shadow);
 }
-
+/* Mengatur susunan label dan input dalam satu kelompok formulir. */
 .form-group {
     display: grid;
     gap: 0.5rem;
     margin-bottom: 1.125rem;
 }
-
+/* Membuat label formulir tampil lebih tebal agar mudah dibaca. */
 .form-group label {
     font-weight: 600;
 }
-
+/* Mengatur tampilan dasar kolom input, pilihan, dan textarea. */
 .form-group input,
 .form-group select,
+/* Mengatur tinggi minimal kolom pesan dan mengizinkan pengguna mengubah tinggi secara vertikal. */
 .form-group textarea {
     width: 100%;
     padding: 0.75rem 0.875rem;
@@ -650,7 +662,7 @@ textarea {
     color: #fff;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-
+/* Memberi tanda visual ketika pengguna sedang memilih atau mengetik pada kolom formulir. */
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
@@ -664,30 +676,82 @@ textarea {
 }
 
 /* CONTACT AND FOOTER */
+.contact-card {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    background: linear-gradient(145deg, rgba(25, 29, 59, 0.95), rgba(12, 15, 35, 0.95));
+}
+/* Mengatur kotak ikon kontak agar berada di tengah dan memiliki ukuran serta latar khusus. */
+.contact-icon {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: 0.3s ease;
+}
+
+/* Mengatur ukuran gambar ikon dan menjaga proporsinya. */
+.contact-icon img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+/* Mengatur jarak antar card kontak dan jarak dari tepi halaman */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    width: calc(100% - 4rem);
+    margin: 0 auto;
+}
+
+/* Tampilan pada tablet dan HP */
+@media (max-width: 768px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+        width: calc(100% - 2rem);
+        gap: 1.5rem;
+    }
+}
+
+/* Memberi animasi pada ikon ketika kartu kontak disentuh kursor. */
+.contact-card:hover .contact-icon {
+    transform: translateY(-5px) scale(1.08);
+    background: rgba(255, 255, 255, 0.11);
+    box-shadow: 0 8px 30px rgba(168, 85, 247, 0.2);
+}
+/* Mengatur jarak dan font judul pada kartu kontak. */
 .contact-card h3 {
     margin-bottom: 0.5rem;
     font-family: 'Space Grotesk', sans-serif;
 }
-
+/* Mengatur warna paragraf kontak dan mencegah alamat atau teks panjang keluar dari kartu. */
 .contact-card p {
     color: var(--muted);
     overflow-wrap: anywhere;
 }
-
+/* Bagian footer: mengatur jarak dari konten atas, ruang dalam, garis pemisah, dan latar belakang. */
 .site-footer {
     margin-top: 4.375rem;
     padding: 2.75rem 0 1.375rem;
     border-top: 1px solid var(--border);
     background: rgba(4, 5, 17, 0.75);
 }
-
+/* Menyusun isi footer secara horizontal dan memberi jarak antar bagian. */
 .footer-content {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 1.75rem;
 }
-
+/* Mengatur bagian paling bawah footer, termasuk garis pemisah dan teks rata tengah. */
 .footer-bottom {
     margin-top: 1.875rem;
     padding-top: 1.125rem;
@@ -698,17 +762,18 @@ textarea {
 }
 
 /* REVEAL ANIMATION */
+/* Kondisi awal animasi: elemen dibuat transparan dan sedikit bergeser ke bawah. */
 .reveal {
     opacity: 0;
     transform: translateY(1.375rem);
     transition: opacity 0.7s ease, transform 0.7s ease;
 }
-
+/* Kondisi setelah animasi aktif: elemen terlihat dan kembali ke posisi normal. */
 .reveal.show {
     opacity: 1;
     transform: translateY(0);
 }
-
+/* Bagian Responsive Design: menyesuaikan tata letak website agar tetap nyaman dilihat di tablet dan HP. */
 /* RESPONSIVE DESIGN */
 @media (max-width: 900px) {
     .nav-links {
@@ -808,7 +873,7 @@ textarea {
         bottom: calc(clamp(3.5rem, 14vmin, 4.875rem) + 1.25rem);
     }
 }
-
+/* Pengaturan responsif untuk HP: mengubah navigasi menjadi menu toggle dan menumpuk beberapa bagian. */
 @media (max-width: 700px) {
     :root {
         --header-height: 4.25rem;
@@ -904,7 +969,7 @@ textarea {
         animation-duration: 0.01ms !important;
     }
 }
-
+/* Mengatur tampilan gambar pada card pembicara */
 .speaker-card img {
     width: 110px;
     height: 110px;
@@ -916,10 +981,104 @@ textarea {
     box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
 }
 
+/* Mengatur tata letak card pembicara */
 .speaker-card {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     padding: 25px;
     border-radius: 20px;
+}
+
+/* HERO LAYOUT */
+/* Mengatur lebar container pada bagian utama halaman */
+.hero .hero-container {
+    width: min(100% - 2.5rem, var(--container));
+}
+/* Mengatur susunan teks dan gambar pada bagian Hero */
+.hero-layout {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 2.5rem;
+    width: 100%;
+}
+/* Mengatur area konten teks pada bagian Hero */
+.hero .hero-content {
+    max-width: none;
+}
+/* Mengatur posisi gambar pada bagian Hero */
+.hero-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+}
+/* Mengatur ukuran dan efek gambar pada bagian Hero */
+.hero-image img {
+    width: 100%;
+    max-width: 35rem;
+    max-height: 34rem;
+    object-fit: contain;
+    filter: drop-shadow(0 0 25px rgba(168, 85, 247, 0.2));
+}
+/* Mengatur jarak informasi acara dari konten Hero */
+.hero .event-info {
+    margin-top: 2.5rem;
+}
+
+/* RESPONSIVE HERO */
+/* Menyesuaikan tampilan Hero ketika dibuka pada layar HP */
+@media (max-width: 700px) {
+    .hero-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .hero-image img {
+        max-height: 25rem;
+    }
+}
+
+
+/* Mengatur tampilan foto pembicara */
+.speaker-card img {
+    width: 190px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto 25px;
+    border: 4px solid #8b5cf6;
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.35);
+}
+
+/* CONTACT HEADING */
+.contact-heading {
+    width: calc(100% - 4rem);
+    max-width: 1096px;
+    margin: 0 auto 2rem;
+    text-align: left;
+}
+
+.contact-heading .hero-label {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+}
+
+.contact-heading .section-title {
+    margin-bottom: 0.875rem;
+}
+
+.contact-heading .section-description {
+    max-width: 800px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE CONTACT HEADING */
+@media (max-width: 768px) {
+    .contact-heading {
+        width: 100%;
+        padding: 0 1rem;
+    }
 }

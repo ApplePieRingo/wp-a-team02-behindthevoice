@@ -1,4 +1,3 @@
-
 "use strict";
 
 // KONFIGURASI WEBSITE BEHIND THE VOICE
@@ -22,22 +21,23 @@ const SITE_CONFIG = {
     },
 
     speakers: [
-    {
-        name: "Silvester Mahardika 1",
-        role: "Bagaimana teknologi digital sangat mempengaruhi kualitas suara.",
-        image: "assets/images/speakers/silvester.png"
-    },
-    {
-        name: "Prof. Karol 2",
-        role: "Seberapa pentingnya teknologi digital dalam dunia musik.",
-        image: "assets/images/speakers/karol.png"
-    },
-    {
-        name: "Risno Dirga",
-        role: "Moderator seminar.",
-        image: "assets/images/speakers/risno.png"
-    }
-],
+        {
+            name: "Silvester Mahardika ",
+            role: "Bagaimana teknologi digital sangat mempengaruhi kualitas suara.",
+            image: "assets/images/speakers/silvester.png"
+        },
+        {
+            name: "Prof. Karol ",
+            role: "Seberapa pentingnya teknologi digital dalam dunia musik.",
+            image: "assets/images/speakers/karol.png"
+        },
+        {
+            name: "Risno Dirga",
+            role: "Moderator seminar.",
+            image: "assets/images/speakers/risno.png"
+        }
+    ],
+
     schedule: [
         {
             time: "08.00",
@@ -66,18 +66,25 @@ const SITE_CONFIG = {
         }
     ],
 
+    // DATA KONTAK
     contacts: [
         {
+            icon: "https://cdn.simpleicons.org/gmail/EA4335",
+            iconClass: "email-icon",
             title: "Email",
             value: "jhosson15@gmail.com",
             link: "mailto:jhosson15@gmail.com"
         },
         {
+            icon: "https://cdn.simpleicons.org/whatsapp/25D366",
+            iconClass: "whatsapp-icon",
             title: "WhatsApp",
             value: "082213330021",
             link: ""
         },
         {
+            icon: "https://cdn.simpleicons.org/instagram/E4405F",
+            iconClass: "instagram-icon",
             title: "Instagram",
             value: "seminarkelompokteam2@.ukwms",
             link: ""
@@ -93,7 +100,7 @@ const SITE_CONFIG = {
 
 
 // FUNGSI MEMBUAT ELEMEN HTML
-
+// Digunakan untuk membuat elemen HTML baru, menambahkan class dan teks.
 function createElement(tagName, className, text) {
     const element = document.createElement(tagName);
 
@@ -110,7 +117,7 @@ function createElement(tagName, className, text) {
 
 
 // MENGAMBIL HALAMAN SAAT INI
-
+// Digunakan untuk mengetahui halaman website yang sedang dibuka.
 function getCurrentPage() {
     const fileName = window.location.pathname.split("/").pop();
     return fileName || "index.html";
@@ -118,7 +125,8 @@ function getCurrentPage() {
 
 
 // NAVIGASI WEBSITE
-
+// Digunakan untuk mengatur menu navigasi, menandai halaman aktif,
+// dan mengatur tampilan menu pada perangkat mobile.
 function setupNavigation() {
     const menuButton = document.querySelector(".menu-toggle");
     const navLinks = document.querySelector(".nav-links");
@@ -166,7 +174,8 @@ function setupNavigation() {
 
 
 // HERO SECTION
-
+// Digunakan untuk menampilkan judul, deskripsi, informasi acara,
+// dan gambar utama pada halaman website.
 function setupHero() {
     const hero = document.querySelector(".hero");
     if (!hero) return;
@@ -225,7 +234,9 @@ function setupHero() {
 
 
 // COUNTDOWN SEMINAR
-
+// Digunakan untuk menampilkan hitung mundur menuju seminar,
+// serta memberikan informasi jika seminar sedang berlangsung
+// atau sudah selesai.
 function setupSeminarCountdown() {
     const eventInfoItems = document.querySelectorAll(".event-info-item");
 
@@ -340,7 +351,8 @@ function setupSeminarCountdown() {
 
 
 // SPEAKERS
-
+// Digunakan untuk menampilkan daftar pembicara seminar,
+// mulai dari foto, nama, hingga informasi pekerjaan atau jabatan.
 function setupSpeakers() {
     const speakerGrid = document.querySelector(".speaker-grid");
 
@@ -388,7 +400,8 @@ function setupSpeakers() {
 
 
 // JADWAL SEMINAR
-
+// Digunakan untuk menampilkan susunan kegiatan seminar,
+// termasuk waktu, judul kegiatan, dan deskripsinya.
 function setupSchedule() {
     const scheduleContainer = document.querySelector(".schedule");
 
@@ -419,19 +432,38 @@ function setupSchedule() {
 
 
 // KONTAK
-
+// Digunakan untuk menampilkan informasi kontak seminar,
+// termasuk icon, judul, dan tautan kontak.
 function setupContacts() {
     const contactGrid = document.querySelector(".contact-grid");
 
     if (!contactGrid) return;
 
+    // Menghapus isi contact-grid sebelum membuat card baru
     contactGrid.replaceChildren();
 
     SITE_CONFIG.contacts.forEach((contact) => {
         const card = createElement("article", "contact-card");
 
+        // Membuat tempat untuk icon
+        const iconContainer = createElement(
+            "div",
+            `contact-icon ${contact.iconClass}`
+        );
+
+        // Membuat gambar icon
+        const icon = createElement("img");
+        icon.src = contact.icon;
+        icon.alt = contact.title;
+        icon.loading = "lazy";
+
+        // Menambahkan gambar ke tempat icon
+        iconContainer.append(icon);
+
+        // Membuat judul kontak
         const title = createElement("h3", "", contact.title);
 
+        // Membuat informasi kontak
         let valueElement;
 
         if (contact.link) {
@@ -441,14 +473,18 @@ function setupContacts() {
             valueElement = createElement("p", "", contact.value);
         }
 
-        card.append(title, valueElement);
+        // Menggabungkan seluruh elemen ke dalam card
+        card.append(iconContainer, title, valueElement);
+
+        // Menampilkan card ke halaman
         contactGrid.append(card);
     });
 }
 
 
 // ANIMASI REVEAL
-
+// Digunakan untuk memberikan efek animasi saat elemen website
+// muncul ketika pengguna menggulir halaman.
 function setupRevealAnimation() {
     const revealElements = document.querySelectorAll(".reveal");
 
@@ -481,7 +517,8 @@ function setupRevealAnimation() {
 
 
 // FOOTER
-
+// Digunakan untuk menampilkan informasi hak cipta,
+// tahun secara otomatis, dan deskripsi pada bagian bawah website.
 function setupFooter() {
     const footerBottom = document.querySelector(".footer-bottom");
 
@@ -504,7 +541,8 @@ function setupFooter() {
 
 
 // VALIDASI FORMULIR
-
+// Digunakan untuk memeriksa apakah formulir sudah diisi
+// sesuai ketentuan sebelum diproses.
 function setupFormValidation() {
     const forms = document.querySelectorAll("form[data-validate]");
 
@@ -534,7 +572,8 @@ function setupFormValidation() {
 
 
 // MENJALANKAN SEMUA FUNGSI WEBSITE
-
+// Digunakan untuk menjalankan seluruh fungsi JavaScript
+// setelah halaman HTML selesai dimuat.
 document.addEventListener("DOMContentLoaded", () => {
     setupNavigation();
     setupHero();
