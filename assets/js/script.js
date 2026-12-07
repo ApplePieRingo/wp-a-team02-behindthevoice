@@ -23,12 +23,12 @@ const SITE_CONFIG = {
 
     speakers: [
     {
-        name: "Silvester Mahardika 1",
+        name: "Silvester Mahardika ",
         role: "Bagaimana teknologi digital sangat mempengaruhi kualitas suara.",
         image: "assets/images/speakers/silvester.png"
     },
     {
-        name: "Prof. Karol 2",
+        name: "Prof. Karol ",
         role: "Seberapa pentingnya teknologi digital dalam dunia musik.",
         image: "assets/images/speakers/karol.png"
     },
