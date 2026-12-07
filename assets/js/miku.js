@@ -168,7 +168,11 @@
         updateScrollProgress();
     }
 
-    const useCrispRender = isAvatarMode || !isMobile;
+    const useCrispRender = !isMobile;
+    const renderResolution = isMobile
+        ? (isAvatarMode ? 1.25 : 1)
+        : Math.min(window.devicePixelRatio || 1, 2);
+
     // LIVE2D MIKU SETUP (Peeker on index.html / Circular Avatar on sub-pages)
     PIXI.settings.MIPMAP_TEXTURES = useCrispRender ? PIXI.MIPMAP_MODES.ON : PIXI.MIPMAP_MODES.OFF;
     PIXI.settings.ROUND_PIXELS = false;
@@ -180,15 +184,26 @@
         backgroundAlpha: 0,
         width: canvas.clientWidth || (isAvatarMode ? 112 : 1300),
         height: canvas.clientHeight || (isAvatarMode ? 112 : 680),
-        resolution: useCrispRender ? Math.min(window.devicePixelRatio || 1, 2) : 1,
+        resolution: renderResolution,
         autoDensity: true,
         antialias: useCrispRender,
-        powerPreference: 'high-performance'
+        powerPreference: isMobile ? 'low-power' : 'high-performance'
     });
 
     if (isMobile && app.ticker) {
         app.ticker.maxFPS = 30;
     }
+
+    canvas.addEventListener('webglcontextlost', (e) => {
+        e.preventDefault();
+        if (app.ticker) app.ticker.stop();
+    }, false);
+
+    document.addEventListener('visibilitychange', () => {
+        if (!app.ticker) return;
+        if (document.hidden) app.ticker.stop();
+        else app.ticker.start();
+    });
 
     const modelPath = './assets/Asset Vtuber ( Interactive Web )/RetrynowMiku/VTS Model File/RetrynowMiku.model3.json';
 
@@ -215,32 +230,45 @@
     }
 
     try {
-        const model = await PIXI.live2d.Live2DModel.from(modelPath);
+        await new Promise((resolve) => {
+            if (window.requestIdleCallback) {
+                window.requestIdleCallback(resolve, { timeout: 300 });
+            } else {
+                setTimeout(resolve, 40);
+            }
+        });
 
-        if (model.textures) {
-            model.textures.forEach((tex) => {
-                tex.baseTexture.mipmap = useCrispRender ? PIXI.MIPMAP_MODES.ON : PIXI.MIPMAP_MODES.OFF;
-                tex.baseTexture.scaleMode = PIXI.SCALE_MODES.LINEAR;
-                tex.baseTexture.update();
-            });
-        }
+        const model = await PIXI.live2d.Live2DModel.from(modelPath, {
+            autoInteract: false
+        });
 
         app.stage.addChild(model);
         model.anchor.set(0.5, 0);
 
         const widthStretch = isAvatarMode ? 1.0 : 1.12;
+        let lastCanvasW = 0;
+        let lastCanvasH = 0;
+        let layoutRetries = 0;
 
         function layoutMiku() {
             const rect = canvas.getBoundingClientRect();
-            const canvasW = rect.width;
-            const canvasH = rect.height;
+            const canvasW = Math.round(rect.width);
+            const canvasH = Math.round(rect.height);
 
             if (!canvasW || !canvasH) {
-                requestAnimationFrame(layoutMiku);
+                if (layoutRetries < 30) {
+                    layoutRetries++;
+                    requestAnimationFrame(layoutMiku);
+                }
                 return;
             }
+            layoutRetries = 0;
 
-            app.renderer.resolution = useCrispRender ? Math.min(window.devicePixelRatio || 1, 2) : 1;
+            if (canvasW === lastCanvasW && canvasH === lastCanvasH) return;
+            lastCanvasW = canvasW;
+            lastCanvasH = canvasH;
+
+            app.renderer.resolution = renderResolution;
             app.renderer.resize(canvasW, canvasH);
 
             const nativeHeight = model.internalModel.originalHeight || model.height;
@@ -255,15 +283,16 @@
 
         layoutMiku();
 
-        if (!isAvatarMode && typeof IntersectionObserver !== 'undefined' && mikuStage) {
+        const observeTarget = (!isAvatarMode && mikuStage) ? mikuStage : canvas;
+        if (typeof IntersectionObserver !== 'undefined' && observeTarget) {
             const stageObserver = new IntersectionObserver((entries) => {
-                if (entries[0].isIntersecting) {
+                if (entries[0].isIntersecting && !document.hidden) {
                     app.ticker.start();
                 } else {
                     app.ticker.stop();
                 }
             }, { threshold: 0.02 });
-            stageObserver.observe(mikuStage);
+            stageObserver.observe(observeTarget);
         }
 
         window.addEventListener('resize', () => {
