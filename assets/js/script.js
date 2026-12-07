@@ -1,4 +1,3 @@
-
 "use strict";
 
 // KONFIGURASI WEBSITE BEHIND THE VOICE
@@ -22,22 +21,23 @@ const SITE_CONFIG = {
     },
 
     speakers: [
-    {
-        name: "Silvester Mahardika ",
-        role: "Bagaimana teknologi digital sangat mempengaruhi kualitas suara.",
-        image: "assets/images/speakers/silvester.png"
-    },
-    {
-        name: "Prof. Karol ",
-        role: "Seberapa pentingnya teknologi digital dalam dunia musik.",
-        image: "assets/images/speakers/karol.png"
-    },
-    {
-        name: "Risno Dirga",
-        role: "Moderator seminar.",
-        image: "assets/images/speakers/risno.png"
-    }
-],
+        {
+            name: "Silvester Mahardika ",
+            role: "Bagaimana teknologi digital sangat mempengaruhi kualitas suara.",
+            image: "assets/images/speakers/silvester.png"
+        },
+        {
+            name: "Prof. Karol ",
+            role: "Seberapa pentingnya teknologi digital dalam dunia musik.",
+            image: "assets/images/speakers/karol.png"
+        },
+        {
+            name: "Risno Dirga",
+            role: "Moderator seminar.",
+            image: "assets/images/speakers/risno.png"
+        }
+    ],
+
     schedule: [
         {
             time: "08.00",
@@ -66,18 +66,25 @@ const SITE_CONFIG = {
         }
     ],
 
+    // DATA KONTAK
     contacts: [
         {
+            icon: "https://cdn.simpleicons.org/gmail/EA4335",
+            iconClass: "email-icon",
             title: "Email",
             value: "jhosson15@gmail.com",
             link: "mailto:jhosson15@gmail.com"
         },
         {
+            icon: "https://cdn.simpleicons.org/whatsapp/25D366",
+            iconClass: "whatsapp-icon",
             title: "WhatsApp",
             value: "082213330021",
             link: ""
         },
         {
+            icon: "https://cdn.simpleicons.org/instagram/E4405F",
+            iconClass: "instagram-icon",
             title: "Instagram",
             value: "seminarkelompokteam2@.ukwms",
             link: ""
@@ -90,7 +97,6 @@ const SITE_CONFIG = {
         copyright: "BEHIND THE VOICE"
     }
 };
-
 
 
 // FUNGSI MEMBUAT ELEMEN HTML
@@ -427,19 +433,37 @@ function setupSchedule() {
 
 // KONTAK
 // Digunakan untuk menampilkan informasi kontak seminar,
-// serta membuat tautan yang bisa diklik jika tersedia.
+// termasuk icon, judul, dan tautan kontak.
 function setupContacts() {
     const contactGrid = document.querySelector(".contact-grid");
 
     if (!contactGrid) return;
 
+    // Menghapus isi contact-grid sebelum membuat card baru
     contactGrid.replaceChildren();
 
     SITE_CONFIG.contacts.forEach((contact) => {
         const card = createElement("article", "contact-card");
 
+        // Membuat tempat untuk icon
+        const iconContainer = createElement(
+            "div",
+            `contact-icon ${contact.iconClass}`
+        );
+
+        // Membuat gambar icon
+        const icon = createElement("img");
+        icon.src = contact.icon;
+        icon.alt = contact.title;
+        icon.loading = "lazy";
+
+        // Menambahkan gambar ke tempat icon
+        iconContainer.append(icon);
+
+        // Membuat judul kontak
         const title = createElement("h3", "", contact.title);
 
+        // Membuat informasi kontak
         let valueElement;
 
         if (contact.link) {
@@ -449,7 +473,10 @@ function setupContacts() {
             valueElement = createElement("p", "", contact.value);
         }
 
-        card.append(title, valueElement);
+        // Menggabungkan seluruh elemen ke dalam card
+        card.append(iconContainer, title, valueElement);
+
+        // Menampilkan card ke halaman
         contactGrid.append(card);
     });
 }

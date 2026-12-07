@@ -628,12 +628,33 @@ textarea {
     border: 1px solid rgba(255, 255, 255, 0.12);
     transition: 0.3s ease;
 }
+
 /* Mengatur ukuran gambar ikon dan menjaga proporsinya. */
 .contact-icon img {
     width: 38px;
     height: 38px;
     object-fit: contain;
 }
+
+/* Mengatur jarak antar card kontak dan jarak dari tepi halaman */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    width: calc(100% - 4rem);
+    margin: 0 auto;
+}
+
+/* Tampilan pada tablet dan HP */
+@media (max-width: 768px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+        width: calc(100% - 2rem);
+        gap: 1.5rem;
+    }
+}
+
 /* Memberi animasi pada ikon ketika kartu kontak disentuh kursor. */
 .contact-card:hover .contact-icon {
     transform: translateY(-5px) scale(1.08);
@@ -929,4 +950,34 @@ textarea {
     margin: 0 auto 25px;
     border: 4px solid #8b5cf6;
     box-shadow: 0 0 20px rgba(139, 92, 246, 0.35);
+}
+
+/* CONTACT HEADING */
+.contact-heading {
+    width: calc(100% - 4rem);
+    max-width: 1096px;
+    margin: 0 auto 2rem;
+    text-align: left;
+}
+
+.contact-heading .hero-label {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+}
+
+.contact-heading .section-title {
+    margin-bottom: 0.875rem;
+}
+
+.contact-heading .section-description {
+    max-width: 800px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE CONTACT HEADING */
+@media (max-width: 768px) {
+    .contact-heading {
+        width: 100%;
+        padding: 0 1rem;
+    }
 }

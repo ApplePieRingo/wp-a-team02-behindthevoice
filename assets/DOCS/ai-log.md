@@ -1,2 +1,4 @@
 | DATE | MEMBER | TOOL | LEVEL | FEATURE / FILE | WHAT I ASKED ( SUMMARY ) | WHAT AI GIVE | WHAT I CHANGED / LEARN |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+07/12/2026	[Nama anggota]	ChatGPT	Beginner	contact.html	Menambahkan informasi kontak berupa judul dan paragraf di atas tiga card kontak.	Memberikan struktur HTML untuk label GET IN TOUCH, judul Contact, dan paragraf informasi kontak.	Belajar menyusun elemen HTML menggunakan div, span, h2, dan p.
+07/12/2026	[Nama anggota]	ChatGPT	Beginner	style.css	Mengatur tampilan judul dan paragraf agar sesuai dengan desain Speakers & Schedule.	Memberikan CSS untuk mengatur jarak, ukuran teks, warna, dan posisi informasi kontak.	Belajar menggunakan CSS untuk mengatur layout dan jarak antar elemen.
+07/12/2026	[Nama anggota]	ChatGPT	Beginner	script.js	Menambahkan informasi judul dan paragraf Contact melalui JavaScript sebelum card ditampilkan.	Memberikan perubahan pada fungsi setupContacts() untuk membuat elemen informasi kontak secara dinamis.	Belajar menggunakan createElement(), append(), dan insertBefore() untuk membuat serta mengatur posisi elemen HTML melalui JavaScript.
