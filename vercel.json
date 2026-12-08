@@ -1,7 +1,7 @@
 {
   "functions": {
     "api/*.php": {
-      "runtime": "vercel-php@0.9.0"
+      "runtime": "vercel-php@0.7.4"
     }
   },
   "routes": [
@@ -14,11 +14,6 @@
       "src": "/(.*)\\.html",
       "status": 308,
       "headers": { "Location": "/$1" }
-    },
-    {
-      "src": "/api/registration.php",
-      "status": 308,
-      "headers": { "Location": "/registration" }
     },
     {
       "src": "/registration",
