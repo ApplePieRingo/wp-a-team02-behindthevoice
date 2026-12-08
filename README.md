@@ -18,7 +18,7 @@ A responsive multi-page web application built by **Team 02 (Class WP-A)** for th
 
 ## Live Website & Repository
 
-* **Live Deployment:** https://wp-a-team02-behindthevoice.vercel.app
+* **Live Deployment:** https://behindthevoice.vercel.app/
 * **Repository:** https://git-eng.ukwms.ac.id/2627-web-programming/wp-a-team02-behindthevoice.git
 
 ## Pages & Features
