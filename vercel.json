@@ -1,35 +1,9 @@
 {
-  {
   "routes": [
     { "src": "/index.html", "status": 308, "headers": { "Location": "/" } },
     { "src": "/(.*)\\.html", "status": 308, "headers": { "Location": "/$1" } },
     { "src": "/api/registration.php", "status": 308, "headers": { "Location": "/registration" } },
-    { "src": "/([^.]+)", "dest": "/$1.html" }
-  ]
-}
-  "routes": [
-    {
-      "src": "/index.html",
-      "status": 308,
-      "headers": { "Location": "/" }
-    },
-    {
-      "src": "/(.*)\\.html",
-      "status": 308,
-      "headers": { "Location": "/$1" }
-    },
-    {
-      "src": "/api/registration.php",
-      "status": 308,
-      "headers": { "Location": "/registration" }
-    },
-    {
-      "src": "/registration",
-      "dest": "/api/registration.php"
-    },
-    {
-      "src": "/([^.]+)",
-      "dest": "/$1.html"
-    }
+    { "src": "/api/(.*)", "dest": "/api/$1" },
+    { "src": "/([^/.]+)", "dest": "/$1.html" }
   ]
 }
