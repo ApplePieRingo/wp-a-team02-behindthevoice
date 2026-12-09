@@ -69,7 +69,7 @@ const SITE_CONFIG = {
     // DATA KONTAK
     contacts: [
         {
-            icon: "https://cdn.simpleicons.org/gmail/EA4335",
+            icon: "https://thumbs.dreamstime.com/b/%D0%BF%D0%B5%D1%87%D0%B0%D1%82%D1%8C-201003176.jpg",
             iconClass: "email-icon",
             title: "Email",
             value: "jhosson15@gmail.com",
