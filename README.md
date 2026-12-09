@@ -3,10 +3,10 @@ This project is made by
 
 | No | Name | NIM | Role |
 | --- | --- | --- | --- |
-| 1 | Joseph Alexander Daniswara | 5803026009 | Lead Leader Project |
-| 2 | Gregorius Enrico Markandeya | 5803026002 | Interaction Lead |
-| 3 | Gaudentius Savio Ritan | 5803026027 | Interaction Lead |
-| 4 | Melni Rambu Luba Awa | 5803026028 | UI/Design Lead |
+| 1 | Joseph Alexander Daniswara | `5803026009` | *`Lead Leader Project`* |
+| 2 | Gregorius Enrico Markandeya | `5803026002` | *`Interaction Lead`* |
+| 3 | Gaudentius Savio Ritan | `5803026027` | *`Interaction Lead`* |
+| 4 | Melni Rambu Luba Awa | `5803026028` | *`UI/Design Lead`* |
 
 And This is **BEHIND THE VOICE**
 
@@ -32,8 +32,6 @@ A responsive multi-page web application built by **Team 02 (Class WP-A)** for th
 
 ## Screenshots
 
-> Replace the placeholder paths below with your captured screenshots in `docs/screenshots/` (or `assets/images/`).
-
 ### Desktop (`1280px`)
 <p align="center">
   <img src="assets/images/Screenshots/1.png" alt="Home Page Desktop" width="700"><br>
@@ -57,10 +55,10 @@ A responsive multi-page web application built by **Team 02 (Class WP-A)** for th
 | Comparison & Learning | `comparison-learning.html` | Joseph Alexander Daniswara (`5803026009`) | `[Teammate(s)]` |
 | Speakers & Schedule | `speakers-schedule.html` | Joseph Alexander Daniswara (`5803026009`) | `[Teammate(s)]` |
 | Contact Page | `contact.html` | Joseph Alexander Daniswara (`5803026009`) | `[Teammate(s)]` |
-| Design System & Responsive CSS | `css/style.css` | Melni Rambu Luba Awa ('5803026028') | `[Teammate(s)]` |
+| Design System & Responsive CSS | `css/style.css` | Melni Rambu Luba Awa (`5803026028`) | `[Teammate(s)]` |
 | Live2D Miku Peeker, Avatar & Easter Egg | `js/miku.js` | Joseph Alexander Daniswara (`5803026009`) | — |
-| Mobile Nav Drawer & UI Utilities | `js/script.js` | Gaudentius Savio Ritan ('5803026027') | - |
-| Registration Backend & Database | `api/registration.php`, `vercel.json` | Gregorius Enrico Markandeya ('5803026002') | Joseph Alexander Daniswara (`5803026009`) |
+| Mobile Nav Drawer & UI Utilities | `js/script.js` | Gaudentius Savio Ritan (`5803026027`) | - |
+| Registration Backend & Database | `api/registration.php`, `vercel.json` | Gregorius Enrico Markandeya (`5803026002`) | Joseph Alexander Daniswara (`5803026009`) |
 
 ## Credits & Acknowledgements
 
